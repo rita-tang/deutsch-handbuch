@@ -233,22 +233,133 @@
   }
   .de strong,.ex .d strong,td.de strong{font-weight:800}
   .de u,.ex .d u,td.de u{text-decoration-thickness:2px;text-underline-offset:3px}
+
+  /* ===== v44 少字版：思维导图 · 对比卡 · 折叠 · 分组标签 ===== */
+  .masthead{gap:.15rem;padding-bottom:.6rem}
+  .masthead p{font-size:.84rem}
+  .navtabs{display:flex;flex-wrap:wrap;gap:.3rem;border-bottom:1.5px solid var(--rule);padding-bottom:.45rem}
+  .navtabs button{font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;padding:.34rem .8rem;border-radius:999px;
+    border:1.5px solid transparent;background:transparent;color:var(--ink-soft)}
+  .navtabs button[aria-selected="true"]{background:var(--paper-2);border-color:var(--ink);color:var(--ink)}
+  .navtabs button.g-yihun{color:var(--korrektur)}
+  .navtabs button:focus-visible{outline:2px solid var(--korrektur);outline-offset:2px}
+  .navgroup[hidden]{display:none}
+  .navgroup .grouplbl{display:none}
+  .chips.g-yihun button{border-color:var(--korrektur)}
+  .topic > header .src{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;max-width:100%;opacity:.8}
+  .topic > header .src.full{white-space:normal}
+
+  /* 折叠小节：只露标题 ＋ 一句口诀，点开看细节 */
+  .tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:.8rem;color:var(--ink-faint)}
+  .tools button{font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:.22rem .65rem;border-radius:3px;
+    border:1px solid var(--rule);background:transparent;color:var(--ink-soft)}
+  details.acc{border:1.5px solid var(--rule);border-radius:8px;background:var(--paper)}
+  details.acc[open]{border-color:var(--ink-faint)}
+  details.acc > summary{list-style:none;cursor:pointer;padding:.65rem .9rem;display:flex;flex-direction:column;gap:.15rem}
+  details.acc > summary::-webkit-details-marker{display:none}
+  details.acc > summary h3{display:flex;gap:.5rem;align-items:baseline}
+  details.acc > summary h3::before{content:"▸";color:var(--ink-faint);font-size:.9em;flex:none;transition:transform .15s}
+  details.acc[open] > summary h3::before{transform:rotate(90deg)}
+  details.acc > summary .acc-k{font-size:.86rem;color:var(--ink-soft);padding-left:1.25rem;line-height:1.45}
+  details.acc[open] > summary .acc-k{display:none}
+  details.acc > .acc-b{display:flex;flex-direction:column;gap:.7rem;padding:.2rem .9rem .9rem}
+  section.top > h3,section.open > h3{font-size:1.2rem}
+
+  /* 思维导图：根 → 枝 → 叶，横向树；窄屏自动变成竖排 */
+  .mm{display:flex;align-items:center;padding:.3rem 0;font-size:.88rem;line-height:1.4}
+  .mm ul{list-style:none;margin:0;padding:0 0 0 1.2rem;position:relative;display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0}
+  .mm ul::before{content:"";position:absolute;left:0;top:50%;width:1.2rem;border-top:2px solid var(--c,var(--rule))}
+  .mm li{position:relative;display:flex;align-items:center;padding:.16rem 0 .16rem 1rem;min-width:0}
+  .mm li::before{content:"";position:absolute;left:0;top:50%;width:1rem;border-top:2px solid var(--c,var(--rule))}
+  .mm li::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--c,var(--rule))}
+  .mm li:first-child::after{top:50%}
+  .mm li:last-child::after{bottom:50%}
+  .mm li:only-child::after{display:none}
+  .mm-root{flex:none;max-width:7.5rem;padding:.6rem .75rem;border-radius:10px;background:var(--ink);color:var(--paper);
+    font-family:var(--f-display);font-weight:700;font-size:1.05rem;text-align:center;line-height:1.25}
+  .mm-root small{display:block;font-family:var(--f-body);font-weight:400;font-size:.72rem;opacity:.85;margin-top:.2rem}
+  .mm-n{flex:none;width:8.2rem;padding:.32rem .55rem;border-radius:6px;border:2px solid var(--c);color:var(--c);
+    background:var(--paper);font-weight:700;font-size:.86rem;line-height:1.3}
+  .mm-n small{display:block;font-weight:400;font-size:.72rem;color:var(--ink-soft)}
+  .mm-l{padding:.22rem .5rem;border-left:3px solid var(--c);background:var(--paper-2);border-radius:0 4px 4px 0;min-width:0}
+  .mm-l i{display:block;font-style:normal;color:var(--ink-soft);font-size:.8rem}
+  .mm-l .de{font-weight:600}
+  .mm > ul > li:nth-child(8n+1){--c:var(--k4)}
+  .mm > ul > li:nth-child(8n+2){--c:var(--k3)}
+  .mm > ul > li:nth-child(8n+3){--c:var(--k2)}
+  .mm > ul > li:nth-child(8n+4){--c:var(--at)}
+  .mm > ul > li:nth-child(8n+5){--c:var(--korrektur)}
+  .mm > ul > li:nth-child(8n+6){--c:var(--gut)}
+  .mm > ul > li:nth-child(8n+7){--c:#6D5BD0}
+  .mm > ul > li:nth-child(8n+8){--c:var(--k1)}
+  @media (max-width:700px){
+    .mm{display:block}
+    .mm-root{max-width:none;display:inline-block;margin-bottom:.3rem}
+    .mm ul{display:block;padding-left:.7rem}
+    .mm ul::before{display:none}
+    .mm li{display:block;padding:.2rem 0 .2rem 1rem}
+    .mm li::before{top:1.05rem}
+    .mm li::after{top:0;bottom:0}
+    .mm li:first-child::after{top:0}
+    .mm li:last-child::after{bottom:auto;height:1.05rem}
+    .mm li:only-child::after{display:block}
+    .mm-n{width:auto;display:inline-block}
+    .mm li > ul{margin-top:.15rem}
+  }
+
+  /* 对比卡：易混淆的一组词放一张卡，一列一个，各带例句 */
+  .vs{border:1.5px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--paper)}
+  .vs-h{display:flex;flex-wrap:wrap;gap:.2rem .8rem;align-items:baseline;padding:.55rem .85rem;background:var(--paper-2);border-bottom:1px solid var(--rule)}
+  .vs-t{font-family:var(--f-display);font-weight:700;font-size:1.12rem}
+  .vs-k{font-size:.86rem;color:var(--ink-soft)}
+  .vs-k b{color:var(--ink)}
+  .vs-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(11.5rem,1fr))}
+  .vs-c{padding:.55rem .85rem;display:flex;flex-direction:column;gap:.12rem;border-right:1px solid var(--rule-soft);border-top:1px solid var(--rule-soft);margin-right:-1px;margin-top:-1px}
+  .vs-c .w{font-family:var(--f-display);font-weight:700;font-size:1.05rem;color:var(--k4)}
+  .vs-c .m{font-size:.82rem;font-weight:700;color:var(--ink-soft)}
+  .vs-c .de{font-size:.92rem;margin-top:.15rem}
+  .vs-c .z{font-size:.82rem;color:var(--ink-soft)}
+  .vs-x{padding:.45rem .85rem;font-size:.86rem;background:var(--korrektur-bg);border-top:1px solid var(--rule-soft)}
+  .vs-x b{color:var(--korrektur)}
+  .vs-tip{padding:.45rem .85rem;font-size:.86rem;background:var(--gut-bg);border-top:1px solid var(--rule-soft)}
+  .vs-tip b{color:var(--gut)}
+  .quiz{counter-reset:q;display:flex;flex-direction:column;gap:.35rem;font-size:.92rem}
+  .quiz > div{counter-increment:q}
+  .quiz > div::before{content:counter(q) ". ";font-family:var(--f-mono);color:var(--ink-faint)}
+  .blank{display:inline-block;min-width:3.2rem;border-bottom:1.5px solid var(--ink-faint);margin:0 .15rem}
+
+  @media print{
+    .navtabs,.tools{display:none!important}
+    details.acc{border:none;background:none}
+    details.acc > summary{padding:0;display:block}
+    details.acc > summary h3::before{display:none}
+    details.acc > summary .acc-k{display:none}
+    details.acc > .acc-b{display:block;padding:0}
+    details.acc > .acc-b > *{margin-bottom:5pt}
+    .topic > header .src{white-space:normal}
+    .mm{break-inside:avoid;font-size:8.6pt}
+    .mm-root,.mm-n,.mm-l,.vs-h,.vs-x,.vs-tip{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .vs{break-inside:avoid;margin-bottom:6pt}
+    .vs-g{display:grid}
+  }
+  .vs-g.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vs-g.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:600px){.vs-g.c2,.vs-g.c3{grid-template-columns:minmax(0,1fr)}}
+  .mm > ul > li::after{border-color:var(--rule)}
+  .y-intro{font-size:.9rem;color:var(--ink-soft)}
 </style>
 
 <div class="wrap">
   <div class="masthead">
     <h1>德语知识点手册</h1>
-    <p>Schritte plus Neu 3–4 Österreich · A2（A2.1 ＋ A2.2）　|　先背「规则总结」，再看「课堂笔记」　|　每页可单独 A4 打印　|　持续更新，链接不变</p>
+    <p>Schritte plus Neu 3–4 Österreich · A2　|　先看规则导图 → 易混淆对比 → 课堂笔记　|　点标题展开细节　|　链接不变</p>
   </div>
 
   <nav>
-    <span class="navlbl">选一个知识点</span>
     <div id="chips"></div>
     <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem">
-      <button class="pbtn" id="print">🖨 打印当前这一页</button>
-      <span style="font-size:.8rem;color:var(--ink-faint)">已按 A4 排版 · 打印设置里
-        <strong style="color:var(--gut)">☑ 勾选「背景图形」</strong>（彩色提示框才会出来）·
-        <strong style="color:var(--korrektur)">☐ 取消「页眉和页脚」</strong>（本页底部已有自己的标识行）</span>
+      <button class="pbtn" id="print">🖨 打印这一页（自动全部展开）</button>
+      <span style="font-size:.78rem;color:var(--ink-faint)">打印设置：☑ 背景图形 · ☐ 页眉和页脚</span>
     </div>
   </nav>
 
@@ -256,80 +367,91 @@
 
   <!-- ==================== 先看这里 ==================== -->
 
-  <article class="topic" data-id="start" data-group="start" data-title="★ 先看这里">
+  <article class="topic" data-id="start" data-group="start" data-title="★ 先看这里" data-acc="off">
     <header>
-      <span class="src">手册 v43 · 2026-12-08 重排：散在 20 多页的语法合并成 8 章「规则总结」，课堂页只留课文、口语和批改</span>
-      <h2>先看这里：这本手册怎么用</h2>
-      <span class="sub">先背每章第一屏的「一页总图」，再做章末自测；课堂笔记是例子库</span>
+      <span class="src">手册 v44 · 2026-12-18 改版：少字 · 每章一张思维导图 · 新增「易混淆」5 页 · 细节点开才显示</span>
+      <h2>先看这里</h2>
+      <span class="sub">一张图看懂这本手册；点任何蓝字直接跳过去</span>
     </header>
 
-    <section>
-      <h3>一、手册分成五块（看上面导航的分组）</h3>
+    <section class="top">
+      <h3>一图看懂这本手册</h3>
+      <div class="mm">
+        <div class="mm-root">德语手册<small>A2 · 口语优先</small></div>
+        <ul>
+          <li><div class="mm-n">★ 每天<small>15 分钟</small></div><ul>
+            <li><div class="mm-l"><a class="go" href="#kern">口语核心句 148 句</a><i>每天 15 句：遮住德语，看中文说出来</i></div></li>
+          </ul></li>
+          <li><div class="mm-n">规则 8 章<small>先背导图</small></div><ul>
+            <li><div class="mm-l"><a class="go" href="#r-nomen">① 名词</a> · <a class="go" href="#r-artikel">② 冠词代词</a> · <a class="go" href="#r-adjektiv">③ 形容词</a><i>词性 · 复数 · der→den · 词尾 -e / -en</i></div></li>
+            <li><div class="mm-l"><a class="go" href="#r-kasus">④ 介词 · 地点</a> · <a class="go" href="#r-verbkasus">⑤ 动词跟第几格</a><i>你错得最多，先看这两章</i></div></li>
+            <li><div class="mm-l"><a class="go" href="#r-verben">⑥ 动词 · 过去</a> · <a class="go" href="#r-verben2">⑦ 命令 · 虚拟 · 被动</a> · <a class="go" href="#r-satz">⑧ 语序</a><i>haben / sein / werden · 两点 ＝ 不是事实 · 动词第 2 位</i></div></li>
+          </ul></li>
+          <li><div class="mm-n">易混淆 5 页<small>新</small></div><ul>
+            <li><div class="mm-l"><a class="go" href="#y-satz">① wann / wenn / als · weil / denn …</a></div></li>
+            <li><div class="mm-l"><a class="go" href="#y-ort">② 在 / 去 / 放 · dich / dir</a></div></li>
+            <li><div class="mm-l"><a class="go" href="#y-verb">③ hatte / hätte · werden · haben / sein</a></div></li>
+            <li><div class="mm-l"><a class="go" href="#y-klein">④ kein / nicht · Sie / Ihnen · als / wie</a></div></li>
+            <li><div class="mm-l"><a class="go" href="#y-wort">⑤ kennen / wissen · 花钱 / 花时间</a></div></li>
+          </ul></li>
+          <li><div class="mm-n">课堂笔记<small>L1–L13</small></div><ul>
+            <li><div class="mm-l">每课的课文、口语、批改、你画的问号<i>复习哪一课就点哪一课</i></div></li>
+          </ul></li>
+          <li><div class="mm-n">查</div><ul>
+            <li><div class="mm-l"><a class="go" href="#at">🇦🇹 奥地利说法</a> · <a class="go" href="#gegenteile">反义词</a> · <a class="go" href="#fragen-woerter">生词问号</a></div></li>
+          </ul></li>
+          <li><div class="mm-n">错题</div><ul>
+            <li><div class="mm-l"><a class="go" href="#fehler">我的错题档案</a><i>每周日看一次</i></div></li>
+          </ul></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="top">
+      <h3>怎么看：每页都一样</h3>
       <div class="scroll"><table>
-        <thead><tr><th>分组</th><th>里面是什么</th><th>怎么用</th></tr></thead>
+        <thead><tr><th>你会看到</th><th>意思</th></tr></thead>
         <tbody>
-          <tr><td><b>★ 先看这里</b></td><td>本页 ＋「口语核心句」148 句</td><td>每天 15 句，遮住德语，出声说</td></tr>
-          <tr><td><b>规则总结</b></td><td>8 章语法。每章第一屏是「一页总图」，最后是「自测」</td><td>背总图 → 做自测 → 错了回到那一节</td></tr>
-          <tr><td><b>课堂笔记</b></td><td>L1–L13 每课的课文、口语、批改、你画问号的地方</td><td>复习某一课时看。语法部分已经搬进规则章，页顶有跳转链接</td></tr>
-          <tr><td><b>奥地利德语 · 生词</b></td><td>奥地利说法、反义词、生词问号</td><td>遇到了再查</td></tr>
-          <tr><td><b>我的错题</b></td><td>你真实犯过的错和次数</td><td>每周日看一次</td></tr>
+          <tr><td><b>▸ 标题 ＋ 一行灰字</b></td><td>折起来的小节。灰字就是这一节的口诀；想看细节再点开。页顶有「全部展开」</td></tr>
+          <tr><td><span class="k1">灰</span> · <span class="k4">蓝</span> · <span class="k3">紫</span> · <span class="k2">绿</span></td><td>第一格 Nom · 第四格 Akk · 第三格 Dat · 第二格 Gen（全书统一）</td></tr>
+          <tr><td><mark>黄色高亮</mark></td><td>整串背下来</td></tr>
+          <tr><td><span class="de"><strong>粗体</strong> · <u>下划线</u></span></td><td>例句里：变位动词 · 站在句尾的动词部分</td></tr>
+          <tr><td><span class="x">划掉</span> → <span class="v">绿色</span> · <span class="chip hot">你错过</span></td><td>你真实写错过的 → 正确写法</td></tr>
+          <tr><td><span class="chip at">🇦🇹</span></td><td>奥地利说法</td></tr>
         </tbody>
       </table></div>
     </section>
 
-    <section>
-      <h3>二、颜色 = 格（全书统一）</h3>
-      <div class="map">
-        <div class="card"><span class="t">Nominativ</span><span class="f"><span class="k1">第一格</span> · 灰</span><span>主语：谁在做？<br><span class="de"><span class="k1">Der</span> Mann schläft.</span><br>那个男人在睡觉。</span></div>
-        <div class="card c4"><span class="t">Akkusativ</span><span class="f"><span class="k4">第四格</span> · 蓝</span><span>宾语：做什么、买什么？<br><span class="de">Ich kaufe <span class="k4">den</span> Tisch.</span><br>我买这张桌子。</span></div>
-        <div class="card c3"><span class="t">Dativ</span><span class="f"><span class="k3">第三格</span> · 紫</span><span>给谁、帮谁、在哪儿？<br><span class="de">Ich helfe <span class="k3">dem</span> Mann.</span><br>我帮那个男人。</span></div>
-        <div class="card"><span class="t">Genitiv</span><span class="f"><span class="k2">第二格</span> · 绿</span><span>A2 只要认识：<br><span class="de">das Auto <span class="k2">meines</span> Vaters</span><br>我爸爸的车（口语说 <span class="de">von <span class="k3">meinem</span> Vater</span>）</span></div>
-      </div>
-      <div class="note"><b>其他记号</b>　<mark>黄色高亮</mark> = 整串背下来 · <span class="chip hot">常错</span> = 你犯过的错 · <span class="chip at">🇦🇹</span> = 奥地利说法 · <span class="x">划掉的</span> → <span class="v">正确的</span></div>
-    </section>
-
-    <section>
-      <h3>三、8 章规则总结：每章一句口诀</h3>
-      <div class="map">
-        <div class="card"><span class="t">① 名词：词性 · 复数</span><span class="f"><a class="go" href="#r-nomen">名词：词性 · 复数</a></span><span>名词三件套一起背：der Sohn, -¨e —— 长词只看最后一个词</span></div>
-        <div class="card"><span class="t">② 冠词 · 代词</span><span class="f"><a class="go" href="#r-artikel">冠词 · 代词</a></span><span>第四格只动阳性：der → den；第三格全换：dem · dem · der · den＋n</span></div>
-        <div class="card"><span class="t">③ 形容词：词尾 · 比较级</span><span class="f"><a class="go" href="#r-adjektiv">形容词：词尾 · 比较级</a></span><span>冠词露了尾巴，形容词只要 -e / -en；冠词没露，形容词替它露 · 比：-er als · 一样：so … wie · 最：am -sten</span></div>
-        <div class="card c4"><span class="t">④ 第几格 ① 介词 · 地点</span><span class="f"><a class="go" href="#r-kasus">第几格 ①：介词和地点</a></span><span>主语？→ 介词？→ 动词？　介词说了算：FUDOG <span class="k4">第四格</span> · aus bei mit nach seit von zu <span class="k3">第三格</span> · 两可介词「在」<span class="k3">第三格</span>、「去」<span class="k4">第四格</span></span></div>
-        <div class="card c3"><span class="t">⑤ 第几格 ② 动词</span><span class="f"><a class="go" href="#r-verbkasus">第几格 ② 动词：后面跟 Akk 还是 Dat</a></span><span>默认 Akk · 「对人」和「东西让我…」用 Dat · 给人东西：人三物四 · 前缀不管格 · 介词整串背</span></div>
-        <div class="card"><span class="t">⑥ 动词 ① 变位 · 过去</span><span class="f"><a class="go" href="#r-verben">动词 ①：变位 · Perfekt · 过去式</a></span><span>三个助动词 haben / sein / werden ＋ 两种形式（原形 / 过去分词），拼出几乎所有时态</span></div>
-        <div class="card"><span class="t">⑦ 命令·虚拟·被动·反身</span><span class="f"><a class="go" href="#r-verben2">动词 ②：命令 · 虚拟 · 被动 · 反身</a></span><span>Komm! · Ich hätte gern … / Ich würde gern … · Du solltest … · Ein Haus wird gebaut. · Ich beeile mich.</span></div>
-        <div class="card"><span class="t">⑧ 语序 · 连接词</span><span class="f"><a class="go" href="#r-satz">语序 · 连接词：动词放哪儿</a></span><span>变位动词默认站第 2 位 · ADUSO 不占位 · deshalb 自己占第 1 位 → 倒装 · weil 把变位动词踢到最后</span></div>
-      </div>
-      <div class="good"><b>顺序建议</b>　先 ④⑤（第几格，你错得最多）→ ⑥（动词形式）→ ⑧（语序）→ 其他。每章总图背熟了，再往下看细节。</div>
-    </section>
-
-    <section>
-      <h3>四、你最常错的 8 个：先盯住这些</h3>
+    <section class="top">
+      <h3>你最常错的 8 个</h3>
       <div class="scroll"><table>
-        <thead><tr><th>错误（次数）</th><th>你写的 → 正确</th><th>规则在</th></tr></thead>
+        <thead><tr><th>错误（次数）</th><th>你写的 → 正确</th><th>去哪儿看</th></tr></thead>
         <tbody>
           <tr><td>名词大小写（15）</td><td><span class="x">wohnung</span> → <span class="v">Wohnung</span> · <span class="x">Gross</span> → <span class="v">groß</span></td><td><a class="go" href="#r-nomen">① 名词</a></td></tr>
-          <tr><td>英语 is（10）</td><td><span class="x">Er is</span> → <span class="v">Er ist</span></td><td><a class="go" href="#r-verben">⑥ 动词 ①</a></td></tr>
-          <tr><td>介词漏掉 / 选错（7）</td><td><span class="x">wohne 4. Bezirk</span> → <span class="v">wohne im 4. Bezirk</span>　aus ↔ auf 别混</td><td><a class="go" href="#r-kasus">④ 第几格 ①</a></td></tr>
-          <tr><td>分词形式（5）</td><td><span class="x">gefahrt</span> → <span class="v">gefahren</span> · <span class="x">geaufsteht</span> → <span class="v">aufgestanden</span></td><td><a class="go" href="#r-verben">⑥ 动词 ①</a></td></tr>
-          <tr><td>现在时变音（4）</td><td><span class="x">er sprecht</span> → <span class="v">er spricht</span> · <span class="x">er fahrst</span> → <span class="v">er fährt</span></td><td><a class="go" href="#r-verben">⑥ 动词 ①</a></td></tr>
+          <tr><td>英语 is（10）</td><td><span class="x">Er is</span> → <span class="v">Er ist</span></td><td><a class="go" href="#r-verben">⑥ 动词</a></td></tr>
+          <tr><td>介词漏掉 / 选错（7）</td><td><span class="x">wohne 4. Bezirk</span> → <span class="v">wohne im 4. Bezirk</span></td><td><a class="go" href="#y-ort">易混淆 ②</a></td></tr>
+          <tr><td>分词形式（5）</td><td><span class="x">gefahrt</span> → <span class="v">gefahren</span> · <span class="x">geaufsteht</span> → <span class="v">aufgestanden</span></td><td><a class="go" href="#r-verben">⑥ 动词</a></td></tr>
+          <tr><td>现在时变音（4）</td><td><span class="x">er sprecht</span> → <span class="v">er spricht</span> · <span class="x">er fahrst</span> → <span class="v">er fährt</span></td><td><a class="go" href="#r-verben">⑥ 动词</a></td></tr>
           <tr><td>阴性第三格（2）</td><td><span class="x">mit dem U-Bahn</span> → <span class="v">mit <span class="k3">der</span> U-Bahn</span></td><td><a class="go" href="#r-artikel">② 冠词</a></td></tr>
           <tr><td>物主冠词不变格（2）</td><td><span class="x">Ich besuche mein Sohn.</span> → <span class="v">Ich besuche <span class="k4">meinen</span> Sohn.</span>（我去看我儿子。）</td><td><a class="go" href="#r-artikel">② 冠词</a></td></tr>
-          <tr><td>Wo / Wohin</td><td><span class="x">Ich gehe in dem Fitnesscenter.</span> → <span class="v">Ich gehe <span class="k4">ins</span> Fitnesscenter.</span>（我去健身房。）</td><td><a class="go" href="#r-kasus">④ 第几格 ①</a></td></tr>
+          <tr><td>Wo / Wohin</td><td><span class="x">Ich gehe in dem Fitnesscenter.</span> → <span class="v">Ich gehe <span class="k4">ins</span> Fitnesscenter.</span>（我去健身房。）</td><td><a class="go" href="#y-ort">易混淆 ②</a></td></tr>
         </tbody>
       </table></div>
-      <div class="warn"><b>发消息、开口前三秒检查</b>　① 写了 is 吗？→ ist　② 名词大写了吗？　③ 有主语和变位动词吗？　④ die 类名词在第三格变 der 了吗？</div>
+      <div class="warn"><b>开口、发消息前三秒</b>　① is → ist　② 名词大写　③ 有主语和变位动词　④ die 类名词第三格 → der</div>
     </section>
 
-    <section>
-      <h3>五、一周复习节奏</h3>
-      <div class="steps">
-        <div class="step"><div><b>周一</b>：选一章，背「一页总图」5 分钟。合上手册，把每张卡片说出来。</div></div>
-        <div class="step"><div><b>周二–周三</b>：做这一章的「自测」。错的题回到那一节看，再做一遍。</div></div>
-        <div class="step"><div><b>周四–周五</b>：用这一章的规则，说 5 句关于自己的话（录音更好）。</div></div>
-        <div class="step"><div><b>周日</b>：翻「我的错题」，看本周有没有又犯同样的错。</div></div>
-      </div>
-      <div class="note"><b>每天不变</b>　口语核心句 15 句 ＋ 每日五项（词性 / 动词＋分词 / 整句 / 快问快答 / 错题重做）。</div>
+    <section class="top">
+      <h3>一周节奏</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>什么时候</th><th>做什么</th></tr></thead>
+        <tbody>
+          <tr><td><b>每天</b></td><td>核心句 15 句 ＋ 每日五项（词性 / 动词＋分词 / 整句 / 快问快答 / 错题重做）</td></tr>
+          <tr><td><b>周一</b></td><td>选一章规则，看导图 5 分钟，合上手册把每根枝说出来</td></tr>
+          <tr><td><b>周二–周三</b></td><td>做这一章的「自测」＋ 一页「易混淆」的小测，错的点开细节再看</td></tr>
+          <tr><td><b>周四–周五</b></td><td>用这一章的规则说 5 句关于自己的话（录音更好）</td></tr>
+          <tr><td><b>周日</b></td><td>翻「我的错题」，看本周有没有又犯同样的错</td></tr>
+        </tbody>
+      </table></div>
     </section>
   </article>
 
@@ -614,19 +736,50 @@
     <span class="sub">名词三件套一起背：der Sohn, -¨e —— 长词只看最后一个词</span>
   </header>
 
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card"><span class="t">词性 ① 闭眼用</span><span class="f">-ung · -heit · -keit · -schaft · -ion · -tät → die</span><span>-chen · -lein · 动词原形 → das　｜　-ling · -ismus · -ist → der</span></div>
-      <div class="card"><span class="t">词性 ② 大概率</span><span class="f">-e → die（九成）<br>-er 做事的人/东西 → der（七成）</span><span>例外：der Kollege 同事 · das Auge 眼睛 · das Zimmer 房间 · die Mutter 妈妈</span></div>
-      <div class="card"><span class="t">词性 ③ 看意思</span><span class="f">时间 · 天气 · 酒 → der<br>水果 · 花 → die<br>颜色 · 语言 · 幼崽 → das</span><span>der Jänner <span class="chip at">🇦🇹</span> 一月 · die Birne 梨 · das Blau 蓝色</span></div>
-      <div class="card"><span class="t">复合词</span><span class="f">只看最后一个词</span><span>词性、复数、变音全跟它：das Fahr|rad → die Fahrr<u>ä</u>der 自行车</span></div>
-      <div class="card"><span class="t">复数 五种</span><span class="f">-(e)n · -e · 不变 · ¨-er · -s</span><span>阴性 → -(e)n ｜ 阳性 → -e ｜ -er/-el/-en → 不变 ｜ das 单音节 → ¨-er ｜ Auto → -s</span></div>
-      <div class="card"><span class="t">变音 Umlaut</span><span class="f">a→ä · o→ö · u→ü · au→äu</span><span>¨-er 必变 · -e 和「不变」常变 · -(e)n 和 -s 从不变</span></div>
-      <div class="card"><span class="t">弱变化名词</span><span class="f">der Kollege → <span class="k4">den</span> / <span class="k3">dem</span> Kollege<u>n</u></span><span>der ＋ 人/动物 ＋ -e，还有 -ent / -ist：除了第一格全加 -n</span></div>
-      <div class="card"><span class="t">不加冠词</span><span class="f">数不清的 · 泛指复数 · 城市国家</span><span>Ich brauche Geld. 我需要钱。· Hast du Geschwister? 你有兄弟姐妹吗？</span></div>
-    </div>
+  <section class="open">
+    <h3>一图看懂</h3>
     <div class="merk">der Sohn, -¨e → die Söhne<small>冠词 ＋ 名词（大写）＋ 复数，三件套一起背，缺一不算会</small></div>
+    <div class="mm">
+      <div class="mm-root">名词<small>Nomen</small></div>
+      <ul>
+        <li><div class="mm-n">词性 · 看词尾<small>最可靠</small></div><ul>
+          <li><div class="mm-l">-ung · -heit · -keit · -schaft · -ion · -tät → <b>die</b><i><span class="de">die Zeitung</span> 报纸 · <span class="de">die Freiheit</span> 自由</i></div></li>
+          <li><div class="mm-l">-chen · -lein · 动词原形 → <b>das</b><i><span class="de">das Mädchen</span> 女孩 · <span class="de">das Essen</span> 饭</i></div></li>
+          <li><div class="mm-l">-ling · -ismus · -ist → <b>der</b><i><span class="de">der Frühling</span> 春天</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">词性 · 大概率<small>有例外</small></div><ul>
+          <li><div class="mm-l">-e → <b>die</b>（九成）<i>例外 <span class="de">der Kollege</span> 同事 · <span class="de">das Auge</span> 眼睛</i></div></li>
+          <li><div class="mm-l">-er 做事的人 / 工具 → <b>der</b><i><span class="de">der Lehrer</span> 老师；例外 <span class="de">die Mutter</span> 妈妈 · <span class="de">das Zimmer</span> 房间</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">词性 · 看意思</div><ul>
+          <li><div class="mm-l">时间 · 天气 · 酒 → <b>der</b><i><span class="de">der Montag</span> 周一 · <span class="de">der Regen</span> 雨 · <span class="de">der Wein</span> 葡萄酒</i></div></li>
+          <li><div class="mm-l">水果 · 花 → <b>die</b><i><span class="de">die Birne</span> 梨 · <span class="de">die Rose</span> 玫瑰</i></div></li>
+          <li><div class="mm-l">颜色 · 语言 · 幼崽 → <b>das</b><i><span class="de">das Blau</span> 蓝色 · <span class="de">das Deutsch</span> 德语</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">复合词</div><ul>
+          <li><div class="mm-l">只看最后一个词<i><span class="de">das Fahr|rad → die Fahrräder</span> 自行车</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">复数 · 五种</div><ul>
+          <li><div class="mm-l">阴性 → -(e)n<i><span class="de">die Lampe → die Lampen</span> 灯</i></div></li>
+          <li><div class="mm-l">阳性 → -e<i><span class="de">der Tag → die Tage</span> 天</i></div></li>
+          <li><div class="mm-l">-er / -el / -en → 不变<i><span class="de">der Lehrer → die Lehrer</span> 老师</i></div></li>
+          <li><div class="mm-l">das ＋ 单音节 → ¨-er<i><span class="de">das Haus → die Häuser</span> 房子</i></div></li>
+          <li><div class="mm-l">外来词 → -s<i><span class="de">das Auto → die Autos</span> 汽车</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">变音 Umlaut</div><ul>
+          <li><div class="mm-l">a→ä · o→ö · u→ü · au→äu<i><span class="de">der Sohn → die Söhne</span> 儿子</i></div></li>
+          <li><div class="mm-l">¨-er 必变 · -(e)n 和 -s 从不变<i><span class="de">die Uhr → die Uhren</span> 钟表</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">弱变化名词</div><ul>
+          <li><div class="mm-l">der ＋ 人 / 动物，-e · -ent · -ist 结尾<i><span class="de">der Kollege</span> 同事 · <span class="de">der Student</span> 大学生</i></div></li>
+          <li><div class="mm-l">除了第一格，全加 -n<i><span class="de">mit meinem Kollegen</span> 和我同事 <span class="chip hot">你错过</span></i></div></li>
+        </ul></li>
+        <li><div class="mm-n">不加冠词</div><ul>
+          <li><div class="mm-l">数不清的 · 泛指复数<i><span class="de">Ich brauche Geld.</span> 我需要钱。· <span class="de">Hast du Geschwister?</span> 你有兄弟姐妹吗？</i></div></li>
+          <li><div class="mm-l">城市 · 国家<i><span class="de">in Wien</span> 在维也纳 · <span class="de">nach Österreich</span> 去奥地利</i></div></li>
+        </ul></li>
+      </ul>
+    </div>
   </section>
 
   <section>
@@ -1018,19 +1171,48 @@
     <span class="sub">第四格只动阳性：der → den；第三格全换：dem · dem · der · den＋n</span>
   </header>
 
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card"><span class="t">四个格</span><span class="f"><span class="k1">Nom</span> 谁在做 · <span class="k4">Akk</span> 做的对象<br><span class="k3">Dat</span> 给谁 / 在哪 · <span class="k2">Gen</span> 谁的</span><span>德语靠词形，不靠语序：看冠词就知道谁是主语</span></div>
-      <div class="card c4"><span class="t">第四格 Akk</span><span class="f">只有阳性变：der → <span class="k4">den</span></span><span>ein → <span class="k4">einen</span> · mein → <span class="k4">meinen</span> · er → <span class="k4">ihn</span>；其余跟第一格一样</span></div>
-      <div class="card c3"><span class="t">第三格 Dat</span><span class="f"><span class="k3">dem · dem · der · den</span>＋n</span><span>einem · einem · einer · keinen＋n ｜ 代词 ihm · ihm · ihr · ihnen</span></div>
-      <div class="card"><span class="t">ein · kein · mein</span><span class="f">一家人，变法一样</span><span>mein · dein · sein · ihr · unser · euer · Ihr ＋ 词尾；否定名词用 kein，不用 nicht</span></div>
-      <div class="card"><span class="t">代词助记</span><span class="f">ih<u>m</u> · ih<u>r</u> · ih<u>n</u> ← de<u>m</u> · de<u>r</u> · de<u>n</u></span><span>uns / euch 第三、四格一样，不用分</span></div>
-      <div class="card"><span class="t">sie / Sie / ihr / Ihr</span><span class="f">大写 ＝ 您</span><span>Sie 您 · <span class="k3">Ihnen</span> 给您 · Ihr- 您的；写给不熟的人全文不滑回 du</span></div>
-      <div class="card"><span class="t">不想重复名词</span><span class="f">einer · eins · eine · welche</span><span>没有：keiner · keins · keine。另有 etwas ↔ nichts · jemand ↔ niemand · man（＝ er 变位）</span></div>
-      <div class="card"><span class="t">问哪个 / 什么样</span><span class="f">welch- 跟 der · was für ein 跟 ein</span><span>Welcher Film? 哪一部 · Was für ein Film? 什么类型的</span></div>
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">第四格只动阳性：der → den<small>第三格全换：dem · dem · der · den＋n</small></div>
+    <div class="mm">
+      <div class="mm-root">冠词<small>代词</small></div>
+      <ul>
+        <li><div class="mm-n">四个格<small>看冠词就知道角色</small></div><ul>
+          <li><div class="mm-l"><span class="k1">Nom</span> 谁在做<i><span class="de"><span class="k1">Der</span> Mann kommt.</span> 那个男人来了。</i></div></li>
+          <li><div class="mm-l"><span class="k4">Akk</span> 做的对象<i><span class="de">Ich sehe <span class="k4">den</span> Mann.</span> 我看见那个男人。</i></div></li>
+          <li><div class="mm-l"><span class="k3">Dat</span> 给谁 · 在哪<i><span class="de">Ich helfe <span class="k3">dem</span> Mann.</span> 我帮那个男人。</i></div></li>
+          <li><div class="mm-l"><span class="k2">Gen</span> 谁的（只认识）<i><span class="de">das Auto <span class="k2">des</span> Mannes</span> 那个男人的车</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">第四格 Akk</div><ul>
+          <li><div class="mm-l">只有阳性变：der → den · ein → einen<i><span class="de">Ich besuche <span class="k4">meinen</span> Sohn.</span> 我去看我儿子。<span class="chip hot">你错过</span></i></div></li>
+          <li><div class="mm-l">阴性 · 中性 · 复数 ＝ 第一格<i><span class="de">Ich kaufe die Lampe.</span> 我买那盏灯。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">第三格 Dat</div><ul>
+          <li><div class="mm-l">dem · dem · der · den＋n<i><span class="de">mit <span class="k3">der</span> U-Bahn</span> 坐地铁 <span class="chip hot">你错过</span></i></div></li>
+          <li><div class="mm-l">复数名词再加 -n<i><span class="de">mit den Kinder<span class="k3">n</span></span> 和孩子们</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">ein · kein · mein 一家</div><ul>
+          <li><div class="mm-l">mein ＝ m ＋ ein，词尾一样<i><span class="de">mein<span class="k1">e</span> Wohnung</span> 我的公寓 <span class="chip hot">你错过</span></i></div></li>
+          <li><div class="mm-l">否定名词用 kein<i><span class="de">Ich habe kein<span class="k4">e</span> Zeit.</span> 我没时间。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">人称代词</div><ul>
+          <li><div class="mm-l">ih<b>m</b> ← de<b>m</b> · ih<b>r</b> ← de<b>r</b> · ih<b>n</b> ← de<b>n</b><i><span class="de">Ich helfe <span class="k3">ihm</span>.</span> 我帮他。· <span class="de">Ich frage <span class="k4">ihn</span>.</span> 我问他。</i></div></li>
+          <li><div class="mm-l">uns · euch：三、四格一样<i><span class="de">Er hilft uns.</span> 他帮我们。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">sie · Sie · ihr · Ihr</div><ul>
+          <li><div class="mm-l">大写 ＝ 您：Sie · Ihnen · Ihr-<i><span class="de">Ich bringe <span class="k3">Ihnen</span> den Schlüssel.</span> 我给您拿钥匙。</i></div></li>
+          <li><div class="mm-l">细分对比 → <a class="go" href="#y-klein">易混淆 ④</a><i>五个长得像的词一张卡</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">不想重复名词</div><ul>
+          <li><div class="mm-l">einer · eins · eine · welche<i><span class="de">Hast du einen Stift? – Ja, ich habe einen.</span> 你有笔吗？——有一支。</i></div></li>
+          <li><div class="mm-l">etwas ↔ nichts · jemand ↔ niemand<i><span class="de">Ich sehe niemand(en).</span> 我谁也没看见。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">问哪个 / 什么样</div><ul>
+          <li><div class="mm-l">welch- 跟 der 变：哪一个<i><span class="de">Welcher Film?</span> 哪一部电影？</i></div></li>
+          <li><div class="mm-l">was für ein 跟 ein 变：什么类型<i><span class="de">Was für ein Film?</span> 什么类型的电影？</i></div></li>
+        </ul></li>
+      </ul>
     </div>
-
     <div class="scroll"><table>
       <caption>冠词表：定冠词 der ／ 不定冠词 ein（kein · mein · dein … 跟 ein 一样变；ein 没有复数，复数列用 kein 示范）</caption>
       <thead><tr><th>格</th><th>阳性 m.</th><th>中性 n.</th><th>阴性 f.</th><th>复数 Pl.</th></tr></thead>
@@ -1077,7 +1259,7 @@
 
   <section>
     <h3>二、冠词表：只有 4 个格子要特别记</h3>
-    <div class="merk">第四格只动 der → <span class="k4">den</span>　第三格全换 <span class="k3">dem · dem · der · den</span>＋n<small>其余格子跟第一格一样，不用另背。全表在一页总图。</small></div>
+    <div class="merk">第四格只动 der → <span class="k4">den</span>　第三格全换 <span class="k3">dem · dem · der · den</span>＋n<small>其余格子跟第一格一样，不用另背。全表在页顶「一图看懂」。</small></div>
     <div class="scroll"><table>
       <thead><tr><th>要记的格子</th><th>定冠词</th><th>ein · kein · mein</th><th>例</th><th>中文</th></tr></thead>
       <tbody>
@@ -1152,7 +1334,7 @@
 
   <section>
     <h3>四、人称代词：三个格</h3>
-    <div class="merk">ih<span class="k3">m</span> ← de<span class="k3">m</span> · ih<span class="k3">r</span> ← de<span class="k3">r</span> · ih<span class="k4">n</span> ← de<span class="k4">n</span><small>代词的词尾跟定冠词一样：第三格 -m（他/它）、-r（她，还有 mir · dir），第四格 -n（他）。uns / euch 三、四格一样，不用分。全表在一页总图。</small></div>
+    <div class="merk">ih<span class="k3">m</span> ← de<span class="k3">m</span> · ih<span class="k3">r</span> ← de<span class="k3">r</span> · ih<span class="k4">n</span> ← de<span class="k4">n</span><small>代词的词尾跟定冠词一样：第三格 -m（他/它）、-r（她，还有 mir · dir），第四格 -n（他）。uns / euch 三、四格一样，不用分。全表在页顶「一图看懂」。</small></div>
     <div class="ex"><span class="d">Ich sehe <span class="k4">ihn</span>.</span><span class="z">我看见他。（第四格）</span></div>
     <div class="ex"><span class="d">Ich helfe <span class="k3">ihm</span>.</span><span class="z">我帮他。（helfen 固定要第三格）</span></div>
     <div class="ex"><span class="d">Ich gebe <span class="k3">ihr</span> das Buch.</span><span class="z">我把书给她。（给谁 → 第三格 ihr）</span></div>
@@ -1362,17 +1544,44 @@
     <span class="sub">冠词露了尾巴，形容词只要 -e / -en；冠词没露，形容词替它露 · 比：-er als · 一样：so … wie · 最：am -sten</span>
   </header>
 
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card"><span class="t">什么时候加词尾</span><span class="f">名词前加 · 单独站着不加</span><span><span class="de">Der Arzt ist gut.</span>（医生很好。）→ <span class="de">ein gut<span class="k1">er</span> Arzt</span>（一个好医生）</span></div>
-      <div class="card"><span class="t">① der 系后面</span><span class="f">5 个 -e，其余全 -en</span><span>-e：第一格单数 3 个 ＋ 第四格 die / das 2 个。复数、阳性第四格、全部第三格 → -en</span></div>
-      <div class="card"><span class="t">② ein 系后面</span><span class="f">ein 没露尾巴 → 形容词替它露</span><span><span class="de">ein schön<span class="k1">er</span> Park · ein schön<span class="k1">es</span> Haus</span>（一个漂亮的公园 · 一栋漂亮的房子）；其余和 ① 一样</span></div>
-      <div class="card c4"><span class="t">第四格 Akk</span><span class="f">只有阳性变 → -en</span><span><span class="de">de<span class="k4">n</span> / eine<span class="k4">n</span> … -en</span>：<span class="de">Eine<span class="k4">n</span> schön<span class="k4">en</span> Abend!</span>（晚上愉快！）阴性、中性、复数 = 第一格</span></div>
-      <div class="card c3"><span class="t">第三格 Dat</span><span class="f">形容词全部 -en</span><span><span class="de">mit de<span class="k3">r</span> nett<span class="k3">en</span> Dame</span>（和那位和气的女士）· 复数名词再加 -n</span></div>
-      <div class="card"><span class="t">③ 没有冠词</span><span class="f">形容词自己戴 der 的尾巴</span><span><span class="de">frisch<span class="k1">er</span> Kaffee</span>（新鲜咖啡）· <span class="de">Mit freundlich<span class="k3">en</span> Grüßen</span>（信尾：此致敬礼）· A2 认识就行</span></div>
-      <div class="card"><span class="t">比较级 · 最高级</span><span class="f">-er · am -sten</span><span><span class="de">schön – schöner – am schönsten</span>（好看 – 更好看 – 最好看）· 单音节 a/o/u → ä/ö/ü · -t/-d/-s/-ß/-z → am -esten</span></div>
-      <div class="card"><span class="t">不规则 · 怎么比</span><span class="f">gut – besser – am besten</span><span><span class="de">viel – mehr – am meisten · gern – lieber – am liebsten</span>（多 · 喜欢）· 比：比较级 ＋ als · 一样：so ＋ 原级 ＋ wie</span></div>
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">冠词露了尾巴 → 形容词只要 -e / -en<small>冠词没露尾巴 → 形容词替它露</small></div>
+    <div class="mm">
+      <div class="mm-root">形容词<small>Adjektiv</small></div>
+      <ul>
+        <li><div class="mm-n">加不加词尾</div><ul>
+          <li><div class="mm-l">名词前 → 加<i><span class="de">ein gut<span class="k1">er</span> Arzt</span> 一个好医生</i></div></li>
+          <li><div class="mm-l">单独站着 → 不加<i><span class="de">Der Arzt ist gut.</span> 医生很好。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">der 系后面<small>表 A</small></div><ul>
+          <li><div class="mm-l">5 个 -e：第一格单数 3 个 ＋ 第四格 die / das<i><span class="de">die blau<b>e</b> Hose</span> 蓝裤子</i></div></li>
+          <li><div class="mm-l">其余全 -en<i><span class="de">den blau<b>en</b> Rock</span> 蓝裙子（第四格）</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">ein 系后面<small>表 B</small></div><ul>
+          <li><div class="mm-l">ein 没露尾巴 → 形容词露<i><span class="de">ein schön<b>er</b> Park · ein schön<b>es</b> Haus</span> 漂亮的公园 · 漂亮的房子</i></div></li>
+          <li><div class="mm-l">其余同表 A<i><span class="de">eine schön<b>e</b> Bibliothek</span> 漂亮的图书馆</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">第四格 · 第三格</div><ul>
+          <li><div class="mm-l"><span class="k4">Akk</span> 只有阳性 -en<i><span class="de">Einen schön<b>en</b> Abend!</span> 祝你晚上愉快！</i></div></li>
+          <li><div class="mm-l"><span class="k3">Dat</span> 全部 -en<i><span class="de">mit der nett<b>en</b> Dame</span> 和那位和气的女士</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">没有冠词</div><ul>
+          <li><div class="mm-l">形容词借 der 的尾巴<i><span class="de">frisch<b>er</b> Kaffee</span> 新鲜咖啡 · <span class="de">Mit freundlich<b>en</b> Grüßen</span> 此致敬礼</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">比较级 · 最高级</div><ul>
+          <li><div class="mm-l">-er · am -sten<i><span class="de">schön – schöner – am schönsten</span> 好看 · 更好看 · 最好看</i></div></li>
+          <li><div class="mm-l">单音节 a / o / u → ä / ö / ü<i><span class="de">alt – älter – am ältesten</span> 老 · 更老 · 最老</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">不规则<small>必背</small></div><ul>
+          <li><div class="mm-l">gut – besser – am besten<i>好 · 更好 · 最好</i></div></li>
+          <li><div class="mm-l">viel – mehr – am meisten · gern – lieber – am liebsten<i>多 · 更多 · 最多 ／ 喜欢 · 更喜欢 · 最喜欢</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">怎么比</div><ul>
+          <li><div class="mm-l">比 → 比较级 ＋ als<i><span class="de">Er ist größer als ich.</span> 他比我高。<span class="chip hot">你写过 wie</span></i></div></li>
+          <li><div class="mm-l">一样 → so ＋ 原级 ＋ wie<i><span class="de">Er ist so groß wie ich.</span> 他和我一样高。</i></div></li>
+        </ul></li>
+      </ul>
     </div>
     <div class="scroll"><table>
       <caption>表 A · der 系后面（der / die / das · dieser 这个 · welcher 哪个 · jeder 每个）＋ blau（蓝色的）：单数白格 = -e（共 5 个），其余全 -en</caption>
@@ -1410,7 +1619,7 @@
     <div class="steps">
       <div class="step"><div><strong>定格</strong>：主语、sein 后面 → 第一格 Nominativ；动词的宾语、Wohin（去哪儿）→ 第四格 Akkusativ；mit / bei / zu …、Wo（在哪儿）→ 第三格 Dativ。判断方法见 <a class="go" href="#r-kasus">「第几格 ① 介词 · 地点」</a>。</div></div>
       <div class="step"><div><strong>看冠词</strong>：前面是 der 系（第二节）、ein 系（第三节），还是没有冠词（第五节）？</div></div>
-      <div class="step"><div><strong>查表</strong>：一页总图的表 A / 表 B。大多数时候答案就是 -e 或 -en。</div></div>
+      <div class="step"><div><strong>查表</strong>：页顶「一图看懂」的表 A / 表 B。大多数时候答案就是 -e 或 -en。</div></div>
     </div>
     <div class="note"><b>三套的名字</b>（以后 B1 课本会用，不用背）　der 系后面叫 schwache Deklination（弱变化），ein 系后面叫 gemischte（混合变化），没有冠词叫 starke（强变化）。</div>
     <div class="warn"><b>例外：加词尾时掉字母</b>　-er / -el 结尾的 teuer、dunkel 加词尾时掉一个 e：<span class="x">ein teueres Handy</span> → <span class="v">ein teures Handy</span>（一部贵手机）· <span class="v">eine dunkle Wohnung</span>（一间暗的房子）。你笔记里写的「teuer : teurer」也是这个现象。<br>
@@ -1424,7 +1633,7 @@
     <div class="rule"><span class="r">哪 5 个是 -e</span>
       <span>第一格单数 3 个：<span class="de">de<span class="k1">r</span> blau<span class="k1">e</span> Rock · di<span class="k1">e</span> blau<span class="k1">e</span> Hose · da<span class="k1">s</span> blau<span class="k1">e</span> Hemd</span>（蓝裙子 · 蓝裤子 · 蓝衬衫）<br>
       第四格阴性、中性 2 个（和第一格长得一样）：<span class="de">di<span class="k4">e</span> blau<span class="k4">e</span> Hose · da<span class="k4">s</span> blau<span class="k4">e</span> Hemd</span><br>
-      其余全 -en：所有复数 <span class="de">die blau<span class="k1">en</span> Schuhe</span>（蓝鞋）· 阳性第四格 <span class="de">de<span class="k4">n</span> blau<span class="k4">en</span> Rock</span> · 所有第三格 <span class="de">de<span class="k3">m</span> blau<span class="k3">en</span> Rock</span>。完整表 → 一页总图表 A。</span></div>
+      其余全 -en：所有复数 <span class="de">die blau<span class="k1">en</span> Schuhe</span>（蓝鞋）· 阳性第四格 <span class="de">de<span class="k4">n</span> blau<span class="k4">en</span> Rock</span> · 所有第三格 <span class="de">de<span class="k3">m</span> blau<span class="k3">en</span> Rock</span>。完整表 → 页顶表 A。</span></div>
     <div class="rule"><span class="r">der 系还有谁</span>
       <span>dieser（这个）· welcher（哪个）· jeder（每个）：它们和 der 一样自己带尾巴，后面的形容词也只要 -e / -en。<br>
       <span class="de">dieser blau<span class="k1">e</span> Rock</span>（这条蓝裙子）· <span class="de">Welche<span class="k4">n</span> Film schaust du?</span>（你看哪部电影？welch- 的变法见 <a class="go" href="#r-artikel">「冠词 · 代词」</a>）</span></div>
@@ -1773,18 +1982,47 @@
     <span class="sub">主语？→ 介词？→ 动词？　介词说了算：FUDOG <span class="k4">第四格</span> · aus bei mit nach seit von zu <span class="k3">第三格</span> · 两可介词「在」<span class="k3">第三格</span>、「去」<span class="k4">第四格</span></span>
   </header>
 
-  <!-- ==================== 一页总图 ==================== -->
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card"><span class="t">格是干什么的</span><span class="f"><span class="k1">Wer?</span> 第一格 · <span class="k4">Wen?</span> 第四格 · <span class="k3">Wem?</span> 第三格</span><span>第一格＝主语（谁在做）· 第四格＝动作落在谁身上 · 第三格＝给谁、对谁、在哪儿。记法：we<span class="k1">r</span>–de<span class="k1">r</span> · we<span class="k4">n</span>–de<span class="k4">n</span> · we<span class="k3">m</span>–de<span class="k3">m</span></span></div>
-      <div class="card"><span class="t">三步判断</span><span class="f">主语？→ 介词？→ 动词？</span><span>① 主语、sein 后面 → <span class="k1">第一格</span>　② 有介词 → 介词说了算　③ 动词的宾语 → 默认 <span class="k4">第四格</span>（helfen、gefallen 这类和「给谁」→ <span class="k3">第三格</span>）</span></div>
-      <div class="card c4"><span class="t">永远第四格 <span class="chip k4">+ Akk</span></span><span class="f">für · um · durch · ohne · gegen（FUDOG）＋ bis</span><span>für <span class="k4">dich</span>（给你的）· durch <span class="k4">den</span> Park（穿过公园）· ohne <span class="k4">meinen</span> Mann（不带我丈夫）</span></div>
-      <div class="card c3"><span class="t">永远第三格 <span class="chip k3">+ Dat</span></span><span class="f">aus · bei · mit · nach · seit · von · zu ＋ gegenüber</span><span>mit <span class="k3">der</span> U-Bahn（坐地铁）· <span class="k3">zum</span> Arzt（去看医生）· seit zwei Jahre<span class="k3">n</span>（两年以来）。意思是「去」也照样第三格</span></div>
-      <div class="card"><span class="t">两可介词（9 个）</span><span class="f">在 Wo? → <span class="k3">Dat</span>　去 / 放 Wohin? → <span class="k4">Akk</span></span><span>in an auf über unter vor hinter neben zwischen · Ich bin <span class="k3">im</span> Park.（我在公园。）/ Ich gehe in <span class="k4">den</span> Park.（我去公园。）· 在：liegen stehen sitzen hängen stecken ｜ 放：legen stellen setzen hängen stecken</span></div>
-      <div class="card"><span class="t">从哪儿 · 在哪儿 · 去哪儿</span><span class="f">aus → in → in ｜ von → bei → zu ｜ von → an / auf → zu</span><span>建筑 · 人 · 开放场地。<span class="k3">vom</span> Arzt · <span class="k3">beim</span> Arzt · <span class="k3">zum</span> Arzt（从医生那儿来 · 在医生那儿 · 去看医生）。aus＝从里面出来 ≠ auf＝在上面 <span class="chip hot">常错</span></span></div>
-      <div class="card"><span class="t">去哪儿：先看地方</span><span class="f">水边 an · 山岛乡下 auf · 走进去 in · 城市国家 nach · 人 zu</span><span><span class="k4">ans</span> Meer（去海边）· auf <span class="k4">eine</span> Insel（去岛上）· in <span class="k4">die</span> Berge（去山里）· nach Wien（去维也纳）· <span class="k3">zum</span> Arzt（去看医生）· nach Hause（回家）/ zu Hause（在家）</span></div>
-      <div class="card"><span class="t">缩合：看最后一个字母</span><span class="f">-m / -r → <span class="k3">Dat</span>　-s → <span class="k4">Akk</span></span><span><span class="k3">am im beim vom zum</span>（＝ dem）· <span class="k3">zur</span>（＝ der）· <span class="k4">ans ins aufs</span>（＝ das）</span></div>
+  <!-- ==================== 一图看懂 ==================== -->
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">主语？→ 介词？→ 动词？<small>按顺序问三个问题：先定第几格，再查表写冠词</small></div>
+    <div class="mm">
+      <div class="mm-root">第几格 ①<small>介词 · 地点</small></div>
+      <ul>
+        <li><div class="mm-n">三步判断</div><ul>
+          <li><div class="mm-l">① 主语、sein 后面 → <span class="k1">Nom</span><i><span class="de">Das ist <span class="k1">der</span> Chef.</span> 这是老板。</i></div></li>
+          <li><div class="mm-l">② 有介词 → 介词说了算<i><span class="de">mit <span class="k3">dem</span> Bus</span> 坐公交</i></div></li>
+          <li><div class="mm-l">③ 动词的宾语 → 默认 <span class="k4">Akk</span><i><span class="de">Ich kaufe <span class="k4">den</span> Tisch.</span> 我买这张桌子。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">永远 <span class="k4">Akk</span></div><ul>
+          <li><div class="mm-l">für · um · durch · ohne · gegen（FUDOG）<i><span class="de">für <span class="k4">dich</span></span> 给你的 · <span class="de">durch <span class="k4">den</span> Park</span> 穿过公园</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">永远 <span class="k3">Dat</span></div><ul>
+          <li><div class="mm-l">aus · bei · mit · nach · seit · von · zu<i><span class="de">mit <span class="k3">der</span> U-Bahn</span> 坐地铁 · <span class="de"><span class="k3">zum</span> Arzt</span> 去看医生</i></div></li>
+          <li><div class="mm-l">意思是「去」也照样 Dat<i><span class="de">Ich gehe <span class="k3">zur</span> Bank.</span> 我去银行。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">两可介词 9 个<small>in an auf über unter vor hinter neben zwischen</small></div><ul>
+          <li><div class="mm-l">在 Wo? → <span class="k3">Dat</span><i><span class="de">Ich bin <span class="k3">im</span> Park.</span> 我在公园。</i></div></li>
+          <li><div class="mm-l">去 / 放 Wohin? → <span class="k4">Akk</span><i><span class="de">Ich gehe in <span class="k4">den</span> Park.</span> 我去公园。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">在 · 放</div><ul>
+          <li><div class="mm-l">在：liegen · stehen · sitzen · hängen · stecken ＋ <span class="k3">Dat</span><i><span class="de">Das Buch liegt auf <span class="k3">dem</span> Tisch.</span> 书在桌上。</i></div></li>
+          <li><div class="mm-l">放：legen · stellen · setzen · hängen · stecken ＋ <span class="k4">Akk</span><i><span class="de">Ich lege das Buch auf <span class="k4">den</span> Tisch.</span> 我把书放到桌上。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">从 · 在 · 去</div><ul>
+          <li><div class="mm-l">建筑：aus → in → in<i><span class="de">aus der Schule · in der Schule · in die Schule</span> 从学校 · 在学校 · 去学校</i></div></li>
+          <li><div class="mm-l">人：von → bei → zu<i><span class="de">vom Arzt · beim Arzt · zum Arzt</span> 从医生那儿 · 在医生那儿 · 去看医生</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">去哪儿：看地方</div><ul>
+          <li><div class="mm-l">城市国家 nach · 人 zu · 走进去 in<i><span class="de">nach Wien</span> 去维也纳 · <span class="de">in die Schweiz</span> 去瑞士（带冠词的国家用 in）</i></div></li>
+          <li><div class="mm-l">水边 an · 山岛乡下 auf<i><span class="de">ans Meer</span> 去海边 · <span class="de">auf eine Insel</span> 去岛上</i></div></li>
+          <li><div class="mm-l">nach Hause 回家 · zu Hause 在家<i><span class="de">Ich gehe nach Hause.</span> 我回家。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">缩合</div><ul>
+          <li><div class="mm-l">-m / -r → <span class="k3">Dat</span><i><span class="de">am · im · beim · vom · zum · zur</span></i></div></li>
+          <li><div class="mm-l">-s → <span class="k4">Akk</span><i><span class="de">ans · ins · aufs</span></i></div></li>
+        </ul></li>
+      </ul>
     </div>
   </section>
 
@@ -2354,19 +2592,43 @@
     <span class="sub">默认 Akk · 「对人」和「东西让我…」用 Dat · 给人东西：人三物四 · 前缀不管格 · 介词整串背</span>
   </header>
 
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card c4"><span class="t">默认</span><span class="f">动词 ＋ <span class="k4">Akk</span>（大多数）</span><span>问 Wen? / Was?：<span class="de">Ich frage <span class="k4">dich</span>. · Ich rufe <span class="k4">dich</span> an.</span>（我问你。· 我给你打电话。）</span></div>
-      <div class="card c3"><span class="t">＋ Dat 要背</span><span class="f">帮谢答贺，信跟听；东西让我… → 人用 <span class="k3">Dat</span></span><span><span class="de">Ich helfe <span class="k3">dir</span>. · Wien gefällt <span class="k3">mir</span>. · <span class="k3">Mir</span> ist kalt.</span>（我帮你。· 我喜欢维也纳。· 我冷。）</span></div>
-      <div class="card"><span class="t">给谁什么</span><span class="f">人三物四：<span class="k3">Dat</span>（人）＋ <span class="k4">Akk</span>（物）</span><span>geben · schenken · zeigen · bringen · schicken · erklären · leihen<br><span class="de">Ich gebe <span class="k3">dir</span> <span class="k4">das</span> Buch.</span>（我把书给你。）</span></div>
-      <div class="card"><span class="t">两个宾语的顺序</span><span class="f">名词：<span class="k3">Dat</span> 在前｜两个代词：<span class="k4">Akk</span> 在前</span><span><span class="de">Ich schenke <span class="k3">meinem</span> Sohn <span class="k4">einen</span> Ball. → Ich schenke <span class="k4">ihn</span> <span class="k3">ihm</span>.</span>（我送儿子一个球。→ 我把它送给他。）一个代词一个名词：代词先。</span></div>
-      <div class="card"><span class="t">可分动词</span><span class="f">前缀不管格，看动词意思</span><span><span class="de">Ich rufe <span class="k4">dich</span> an. · Hör <span class="k3">mir</span> zu! · Ich bringe <span class="k3">dir</span> <span class="k4">einen</span> Kuchen mit.</span>（我给你打电话。· 听我说！· 我给你带个蛋糕。）</span></div>
-      <div class="card"><span class="t">反身代词</span><span class="f">只有自己 → <span class="k4">mich</span>｜还有别的宾语 → <span class="k3">mir</span></span><span><span class="de">Ich wasche <span class="k4">mich</span>. → Ich wasche <span class="k3">mir</span> <span class="k4">die</span> Hände.</span>（我洗澡。→ 我洗手。）</span></div>
-      <div class="card c4"><span class="t">动词 ＋ 固定介词</span><span class="f">auf · über · an ＋ <span class="k4">Akk</span>；mit · von · zu · vor ＋ <span class="k3">Dat</span></span><span>整串背：<span class="de">warten auf <span class="k4">den</span> Bus · Angst haben vor <span class="k3">dem</span> Hund</span>（等公交 · 怕狗）</span></div>
-      <div class="card"><span class="t">怎么提问</span><span class="f">问东西 Wo(r)＋介词｜问人 介词＋wen / wem</span><span><span class="de">Worauf wartest du? · Auf wen wartest du?</span>（你在等什么？· 你在等谁？）答：<span class="de">Ich warte darauf. · Ich warte auf <span class="k4">ihn</span>.</span>（我在等它。· 我在等他。）</span></div>
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">默认 Akk · 对人「帮谢答贺」用 Dat<small>给人东西：人三物四 · 前缀不管格 · 介词整串背</small></div>
+    <div class="mm">
+      <div class="mm-root">第几格 ②<small>动词</small></div>
+      <ul>
+        <li><div class="mm-n">默认 ＋ <span class="k4">Akk</span></div><ul>
+          <li><div class="mm-l">没有介词的宾语，先猜 Akk<i><span class="de">Ich frage <span class="k4">dich</span>.</span> 我问你。· <span class="de">Ich rufe <span class="k4">dich</span> an.</span> 我给你打电话。<span class="chip hot">你写过 dir</span></i></div></li>
+        </ul></li>
+        <li><div class="mm-n">＋ <span class="k3">Dat</span><small>要背的少数</small></div><ul>
+          <li><div class="mm-l">帮谢答贺：helfen · danken · antworten · gratulieren<i><span class="de">Ich helfe <span class="k3">ihm</span>.</span> 我帮他。<span class="chip hot">你写过 ihn</span></i></div></li>
+          <li><div class="mm-l">信跟听：glauben · folgen · zuhören<i><span class="de">Hör <span class="k3">mir</span> zu!</span> 听我说！</i></div></li>
+          <li><div class="mm-l">东西让我…：gefallen · schmecken · passen · gehören<i><span class="de">Die Wohnung gefällt <span class="k3">mir</span>.</span> 我喜欢这套公寓。</i></div></li>
+          <li><div class="mm-l">我冷 · 我好<i><span class="de"><span class="k3">Mir</span> ist kalt.</span> 我冷。· <span class="de">Es geht <span class="k3">mir</span> gut.</span> 我很好。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">人三物四</div><ul>
+          <li><div class="mm-l">geben · schenken · zeigen · bringen · schicken · erklären · leihen<i><span class="de">Ich gebe <span class="k3">dir</span> <span class="k4">das Buch</span>.</span> 我把书给你。</i></div></li>
+          <li><div class="mm-l">两个代词：Akk 在前<i><span class="de">Ich schenke <span class="k4">ihn</span> <span class="k3">ihm</span>.</span> 我把它送给他。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">可分动词</div><ul>
+          <li><div class="mm-l">前缀不管格，看动词意思<i><span class="de">Ich bringe <span class="k3">dir</span> einen Kuchen mit.</span> 我给你带个蛋糕。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">反身 mich / mir</div><ul>
+          <li><div class="mm-l">只有自己 → mich<i><span class="de">Ich wasche <span class="k4">mich</span>.</span> 我洗澡。</i></div></li>
+          <li><div class="mm-l">还有别的宾语 → mir<i><span class="de">Ich wasche <span class="k3">mir</span> die Hände.</span> 我洗手。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">动词 ＋ 介词<small>整串背</small></div><ul>
+          <li><div class="mm-l">auf · über · an · für · um → <span class="k4">Akk</span><i><span class="de">warten auf <span class="k4">den</span> Bus</span> 等公交</i></div></li>
+          <li><div class="mm-l">mit · von · zu · vor → <span class="k3">Dat</span><i><span class="de">Angst haben vor <span class="k3">dem</span> Hund</span> 怕狗</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">怎么问 · 怎么答</div><ul>
+          <li><div class="mm-l">问东西：wo(r) ＋ 介词<i><span class="de">Worauf wartest du? – Darauf.</span> 你在等什么？——等它。</i></div></li>
+          <li><div class="mm-l">问人：介词 ＋ wen / wem<i><span class="de">Auf wen wartest du? – Auf sie.</span> 你在等谁？——等她。</i></div></li>
+        </ul></li>
+      </ul>
     </div>
-    <div class="note"><b>怎么用这一章</b>　先背上面 8 张卡；哪张卡想不起来，就翻到对应小节。介词本身跟第几格（mit ＋ Dat、für ＋ Akk、Wo / Wohin）在 <a class="go" href="#r-kasus">「第几格 ① 介词 · 地点」</a>；冠词表、代词表在 <a class="go" href="#r-artikel">「冠词 · 代词」</a>；反身动词有哪些在 <a class="go" href="#r-verben2">「动词 ② 命令 · 虚拟 · 被动 · 反身」</a>。</div>
+    <div class="note"><b>怎么用这一章</b>　导图哪根枝想不起来，就点开下面对应的小节。介词本身跟第几格（mit ＋ Dat、für ＋ Akk、Wo / Wohin）在 <a class="go" href="#r-kasus">「第几格 ① 介词 · 地点」</a>；冠词表、代词表在 <a class="go" href="#r-artikel">「冠词 · 代词」</a>；反身动词有哪些在 <a class="go" href="#r-verben2">「动词 ② 命令 · 虚拟 · 被动 · 反身」</a>。</div>
   </section>
 
   <section>
@@ -2833,21 +3095,52 @@
     <span class="sub">三个助动词 haben / sein / werden ＋ 两种形式（原形 / 过去分词），拼出几乎所有时态</span>
   </header>
 
-  <!-- ============ 一页总图 ============ -->
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card"><span class="t">现在时 · 词尾</span><span class="f">-e · -st · -t · -en · -t · -en</span><span><span class="de">ich mache · du machst · er macht</span>（我/你/他做）。-st 只给 du；er 和名词主语永远 -t。</span></div>
-      <div class="card"><span class="t">现在时 · 变音</span><span class="f">a → ä · e → i / ie</span><span>只在 du 和 er/sie/es：<span class="de">du fährst · er spricht · er sieht</span>（你乘车 · 他说 · 他看）。e 后两个辅音 → i；一个辅音或 h → ie；geben · nehmen · treten 例外。</span></div>
-      <div class="card"><span class="t">可分 / 不可分</span><span class="f">Ich stehe um 7 auf.</span><span>我七点起床。可分前缀跑到句尾；be- ge- er- ver- zer- ent- emp- miss- 永远不分开。</span></div>
-      <div class="card"><span class="t">Perfekt 结构</span><span class="f">habe / bin（第 2 位）… 分词（句尾）</span><span><span class="de">Ich habe Nudeln gegessen.</span>（我吃了面条。）助动词用现在时，不用 war / hatte。</span></div>
-      <div class="card"><span class="t">haben 还是 sein</span><span class="f">换地方 · 换状态 → sein</span><span>再加 sein 是 · bleiben 待 · passieren 发生；🇦🇹 liegen 躺 · sitzen 坐 · stehen 站 也用 ist。其余（包括所有反身动词）→ haben。</span></div>
-      <div class="card"><span class="t">Partizip II 过去分词</span><span class="f">ge…t · ge…en · 不加 ge</span><span>规则 gekauft（买）；强变化 getrunken（喝，按元音组背）；be-/ver-… 和 -ieren 不加 ge；可分 ein<u>ge</u>kauft（购物）。</span></div>
-      <div class="card"><span class="t">Präteritum 过去式</span><span class="f">war · hatte · wollte · konnte · musste · durfte · sollte</span><span>（是 · 有 · 想 · 能 · 必须 · 可以 · 应该）口语只用这 7 个 ＋ es gab（有过）。情态过去式：变音去掉，ich = er。其余讲过去都用 Perfekt。</span></div>
-      <div class="card"><span class="t">「了」≠ Perfekt</span><span class="f">已经发生完？→ Perfekt</span><span>每天都这样 → 现在时：<span class="de">Ich stehe jeden Tag früh auf.</span>（我每天早起。）</span></div>
+  <!-- ============ 一图看懂 ============ -->
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">haben · sein · werden ＋ 原形 / 过去分词<small>三个助动词 ＋ 两种形式，拼出几乎所有时态</small></div>
+    <div class="mm">
+      <div class="mm-root">动词 ①<small>变位 · 过去</small></div>
+      <ul>
+        <li><div class="mm-n">现在时词尾</div><ul>
+          <li><div class="mm-l">-e · -st · -t · -en · -t · -en<i><span class="de">ich mache · du machst · er macht</span> 我 / 你 / 他做</i></div></li>
+          <li><div class="mm-l">er 永远 -t<i><span class="de">er ist · er hat</span> 他是 · 他有 <span class="chip hot">你写过 is · hast</span></i></div></li>
+        </ul></li>
+        <li><div class="mm-n">du / er 变音</div><ul>
+          <li><div class="mm-l">a → ä<i><span class="de">du fährst · er fährt</span> 你 / 他开车 <span class="chip hot">你写过 fahrst</span></i></div></li>
+          <li><div class="mm-l">e → i / ie<i><span class="de">er spricht</span> 他说 · <span class="de">er sieht</span> 他看</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">可分 · 不可分</div><ul>
+          <li><div class="mm-l">可分前缀跑到句尾<i><span class="de">Ich stehe um 7 <u>auf</u>.</span> 我七点起床。</i></div></li>
+          <li><div class="mm-l">be- ge- er- ver- zer- ent- emp- miss- 永远不分<i><span class="de">Ich bekomme ein Paket.</span> 我收到一个包裹。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">Perfekt 结构</div><ul>
+          <li><div class="mm-l">haben / sein（第 2 位）… 分词（句尾）<i><span class="de">Ich <strong>habe</strong> Nudeln <u>gegessen</u>.</span> 我吃了面条。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">haben 还是 sein</div><ul>
+          <li><div class="mm-l">换地方 · 换状态 → sein<i><span class="de">Ich bin nach Wien gefahren.</span> 我去了维也纳。</i></div></li>
+          <li><div class="mm-l">＋ sein · bleiben · passieren；🇦🇹 liegen · sitzen · stehen<i><span class="de">Ich bin zu Hause geblieben.</span> 我待在家里了。</i></div></li>
+          <li><div class="mm-l">其余（含所有反身动词）→ haben<i><span class="de">Ich habe mich gefreut.</span> 我很高兴。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">过去分词</div><ul>
+          <li><div class="mm-l">规则 ge…t<i><span class="de">gekauft</span> 买 · <span class="de">gemacht</span> 做</i></div></li>
+          <li><div class="mm-l">强变化 ge…en（按元音组背）<i><span class="de">getrunken</span> 喝 · <span class="de">gefahren</span> 开车 <span class="chip hot">你写过 gefahrt</span></i></div></li>
+          <li><div class="mm-l">be- / ver- … 和 -ieren 不加 ge<i><span class="de">besucht</span> 拜访 · <span class="de">studiert</span> 上大学</i></div></li>
+          <li><div class="mm-l">可分：ge 夹在中间<i><span class="de">eingekauft</span> 购物 · <span class="de">aufgestanden</span> 起床</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">Präteritum</div><ul>
+          <li><div class="mm-l">口语只用 7 个 ＋ es gab<i><span class="de">war · hatte · wollte · konnte · musste · durfte · sollte</span> 是 · 有 · 想 · 能 · 必须 · 可以 · 应该</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">「了」≠ Perfekt</div><ul>
+          <li><div class="mm-l">已经发生完 → Perfekt<i><span class="de">Ich habe es vergessen.</span> 我忘了。</i></div></li>
+          <li><div class="mm-l">每天都这样 → 现在时<i><span class="de">Ich stehe jeden Tag früh auf.</span> 我每天早起。</i></div></li>
+        </ul></li>
+      </ul>
     </div>
+  </section>
 
-    <div class="merk">haben · sein · werden ＋ 原形 / 过去分词<small>三个助动词 ＋ 两种形式，拼出几乎所有时态。写完先看第 2 位是谁：haben / sein → 句尾放分词；情态动词 / würde → 句尾放原形；werden → 原形＝将来，分词＝被动。</small></div>
+  <section data-k="现在时 · Perfekt · 过去式 · 情态 · 命令 · 虚拟 · 被动 · 将来：两张表看全">
+    <h3>〇、动词形式全家福（两张表）</h3>
 
     <h4>德语动词形式全家福</h4>
     <div class="scroll"><table>
@@ -3467,17 +3760,47 @@
     <span class="sub">Komm! · Ich hätte gern … / Ich würde gern … · Du solltest … · Ein Haus wird gebaut. · Ich beeile mich.</span>
   </header>
 
-  <section>
-    <h3>一页总图</h3>
-    <div class="map">
-      <div class="card"><span class="t">① 命令式 Imperativ</span><span class="f">Kommen Sie! · Komm! · Kommt!</span><span>Sie：动词和 Sie 换位 · du：去掉 du 和 -st · ihr：去掉 ihr<br>反身加 dich / euch / sich：<span class="de">Beeil dich!</span>（快点！）</span></div>
-      <div class="card"><span class="t">② 愿望：虚拟式 Konjunktiv II</span><span class="f">wäre · hätte · würde ＋ 原形</span><span>想<strong>是</strong>：<span class="de">Ich wäre gern gesund.</span>（我希望健康。）<br>想<strong>有</strong>：<span class="de">Ich hätte gern mehr Zeit.</span>（我希望有更多时间。）<br>想<strong>做</strong>：<span class="de">Ich würde gern tanzen.</span>（我想跳舞。）</span></div>
-      <div class="card"><span class="t">③ 有两个点＝不是事实</span><span class="f">hatte → hätte · war → wäre</span><span>没点＝过去，真发生了 · 有点＝愿望、客气<br>wurde → würde · konnte → könnte · mochte → möchte<br>例外：sollte 没有点</span></div>
-      <div class="card"><span class="t">④ 虚拟式一家人</span><span class="f">möchte · könnte · sollte</span><span>möchte＝想要 · Wir könnten …＝提建议 · Du solltest …＝我建议你<br><span class="de">Du solltest zum Arzt gehen.</span>（你应该去看医生。）</span></div>
-      <div class="card"><span class="t">⑤ 礼貌请求 · 写信</span><span class="f">Könnten Sie bitte … ＋ 原形?</span><span><span class="de">Würden Sie bitte …?</span> · <span class="de">Das wäre sehr nett.</span>（那就太好了。）<br>信：<span class="de">Sehr geehrte …,</span> → <span class="de">Mit freundlichen Grüßen</span>（ü 不是 ö）</span></div>
-      <div class="card"><span class="t">⑥ 被动 Passiv</span><span class="f">wird / werden ＋ Partizip II</span><span><span class="de">Ein Haus wird gebaut.</span>（房子在盖。）Partizip II ＝ 过去分词<br>单数 wird · 复数 werden · 谁做的：von <span class="chip k3">+ Dat</span><br>找人做：<span class="de">Ich lasse mein Auto reparieren.</span>（我找人修车。）</span></div>
-      <div class="card c4"><span class="t">⑦ 反身代词 · 第四格 Akk</span><span class="f">mich · dich · sich · uns · euch · sich</span><span>动作回到自己身上。新的只有 <strong>sich</strong>（er / sie / es / sie / Sie）：<span class="de">Ich wasche mich.</span>（我洗漱。）</span></div>
-      <div class="card c3"><span class="t">⑧ 反身代词 · 第三格 Dat</span><span class="f">mir · dir · sich · uns · euch · sich</span><span>后面还有一个宾语时，只有 ich / du 变：<span class="de">Ich wünsche mir ein Fahrrad.</span>（我想要一辆自行车。）</span></div>
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">过去式 ＋ 两点 ＝ 不是事实<small>hatte → hätte · war → wäre · wurde → würde</small></div>
+    <div class="mm">
+      <div class="mm-root">动词 ②<small>命令 · 虚拟 · 被动 · 反身</small></div>
+      <ul>
+        <li><div class="mm-n">命令式</div><ul>
+          <li><div class="mm-l">Sie：动词和 Sie 换位<i><span class="de">Kommen Sie!</span> 请您来！</i></div></li>
+          <li><div class="mm-l">du：去掉 du 和 -st<i><span class="de">Komm!</span> 来！</i></div></li>
+          <li><div class="mm-l">ihr：去掉 ihr<i><span class="de">Kommt!</span> 你们来！</i></div></li>
+          <li><div class="mm-l">反身加 dich / euch / sich<i><span class="de">Beeil dich!</span> 快点！</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">愿望 Konj. II</div><ul>
+          <li><div class="mm-l">想「是」→ wäre<i><span class="de">Ich wäre gern gesund.</span> 我希望身体健康。</i></div></li>
+          <li><div class="mm-l">想「有」→ hätte<i><span class="de">Ich hätte gern mehr Zeit.</span> 我希望有更多时间。</i></div></li>
+          <li><div class="mm-l">想「做」→ würde ＋ 原形<i><span class="de">Ich würde gern tanzen.</span> 我很想跳舞。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">两点 ＝ 不是事实</div><ul>
+          <li><div class="mm-l">hatte → hätte · war → wäre · konnte → könnte<i>没点 ＝ 真发生过 · 有点 ＝ 愿望、客气</i></div></li>
+          <li><div class="mm-l">例外：sollte 没有点<i><span class="de">Du solltest schlafen.</span> 你应该睡觉。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">一家人</div><ul>
+          <li><div class="mm-l">möchte 想要 · Wir könnten … 提建议<i><span class="de">Wir könnten ins Kino gehen.</span> 我们可以去看电影。</i></div></li>
+          <li><div class="mm-l">Du solltest … 我建议你<i><span class="de">Du solltest zum Arzt gehen.</span> 你应该去看医生。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">礼貌 · 写信</div><ul>
+          <li><div class="mm-l">Könnten Sie bitte … ＋ 原形?<i><span class="de">Könnten Sie mir bitte helfen?</span> 您能帮我一下吗？</i></div></li>
+          <li><div class="mm-l">Sehr geehrte … → Mit freundlichen Grüßen<i>尊敬的…… → 此致敬礼（ü 不是 ö）</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">被动 Passiv</div><ul>
+          <li><div class="mm-l">wird / werden ＋ 分词<i><span class="de">Ein Haus wird gebaut.</span> 房子正在盖。</i></div></li>
+          <li><div class="mm-l">谁做的：von ＋ Dat<i><span class="de">Das Haus wird von meinem Vater gebaut.</span> 房子是我爸爸盖的。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">找人做 lassen</div><ul>
+          <li><div class="mm-l">lassen ＋ 原形<i><span class="de">Ich lasse mein Auto reparieren.</span> 我找人修车。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">反身代词</div><ul>
+          <li><div class="mm-l">只有自己 → mich · dich · sich<i><span class="de">Ich beeile mich.</span> 我抓紧。<span class="chip hot">你写过 Ich beeile.</span></i></div></li>
+          <li><div class="mm-l">还有宾语 → mir · dir<i><span class="de">Ich wünsche mir ein Fahrrad.</span> 我想要一辆自行车。</i></div></li>
+        </ul></li>
+      </ul>
     </div>
   </section>
 
@@ -3988,18 +4311,39 @@
     <span class="sub">变位动词默认站第 2 位 · ADUSO 不占位 · deshalb 自己占第 1 位 → 倒装 · weil 把变位动词踢到最后</span>
   </header>
 
-  <section>
-    <h3>一页总图</h3>
-    <p class="lede">本章例句的记号：<strong>粗体</strong> ＝ 变位动词（跟着主语变形的那个）；<u>下划线</u> ＝ 站在句尾的动词部分（原形、分词、可分前缀；从句里的变位动词也在句尾，所以两个记号都有）。</p>
-    <div class="map">
-      <div class="card"><span class="t">默认 · 主句</span><span class="f">变位动词 ＝ 第 2 位</span><span><span class="de">Ich <strong>gehe</strong> heute ins Kino.</span>（我今天去看电影。）<br><span class="de">Heute <strong>gehe</strong> ich ins Kino.</span>（今天我去看电影。）第 1 位换人，动词不动。</span></div>
-      <div class="card"><span class="t">问句 · 命令句</span><span class="f">是非问句、命令句：动词第 1 位<br>W-问句：疑问词第 1，动词第 2</span><span><span class="de"><strong>Kommst</strong> du?</span>（你来吗？）· <span class="de"><strong>Komm</strong>!</span>（来！）· <span class="de">Wann <strong>kommst</strong> du?</span>（你什么时候来？）</span></div>
-      <div class="card"><span class="t">第 0 位 · 不占位置</span><span class="f">ADUSO：aber · denn · und · sondern · oder</span><span>后面照常「主语 ＋ 动词」：<span class="de">…, aber ich <strong>komme</strong>.</span>（……但我会来。）</span></div>
-      <div class="card"><span class="t">第 1 位 · 倒装</span><span class="f">deshalb · darum · trotzdem · dann · danach · zuerst · außerdem · sonst …</span><span>自己占第 1 位 → 动词紧跟，主语在后：<span class="de">Deshalb <strong>bleibe</strong> ich zu Hause.</span>（所以我待在家。）</span></div>
-      <div class="card"><span class="t">从句 · 动词到最后</span><span class="f">weil · dass · wenn · als · ob · obwohl<br>＋ damit · bevor · nachdem · während · bis · seit · 疑问词</span><span><span class="de">…, weil ich müde <strong><u>bin</u></strong>.</span>（……因为我累了。）</span></div>
-      <div class="card"><span class="t">从句在前</span><span class="f">动词，动词</span><span>整个从句算第 1 位：<span class="de">Wenn es <strong><u>regnet</u></strong>, <strong>bleibe</strong> ich zu Hause.</span>（如果下雨，我就待在家。）</span></div>
-      <div class="card"><span class="t">一句一个</span><span class="f">只有一个变位动词，其余用原形 / 分词</span><span><span class="de">Ich <strong>muss</strong> <u>arbeiten</u>.</span>（我得工作。）不是 <span class="x">Ich muss arbeite.</span></span></div>
-      <div class="card"><span class="t">动词框</span><span class="f">第 2 位：变位动词 … 句尾：另一半</span><span>原形 / 分词 / 可分前缀放最后：<span class="de">Ich <strong>stehe</strong> um sieben <u>auf</u>.</span>（我七点起床。）· <span class="de">Ich <strong>bin</strong> um sieben <u>aufgestanden</u>.</span>（我七点起床了。）</span></div>
+  <section class="open">
+    <h3>一图看懂</h3>
+    <div class="merk">变位动词站第 2 位 · 另一半去句尾<small><strong>粗体</strong> ＝ 变位动词 · <u>下划线</u> ＝ 句尾的动词部分</small></div>
+    <div class="mm">
+      <div class="mm-root">语序<small>动词放哪儿</small></div>
+      <ul>
+        <li><div class="mm-n">主句：第 2 位</div><ul>
+          <li><div class="mm-l">第 1 位换人，动词不动<i><span class="de">Heute <strong>gehe</strong> ich ins Kino.</span> 今天我去看电影。<span class="chip hot">你写过 Heute ich gehe</span></i></div></li>
+        </ul></li>
+        <li><div class="mm-n">问句 · 命令</div><ul>
+          <li><div class="mm-l">是非问 · 命令：动词第 1<i><span class="de"><strong>Kommst</strong> du?</span> 你来吗？· <span class="de"><strong>Komm</strong>!</span> 来！</i></div></li>
+          <li><div class="mm-l">W-问：疑问词第 1，动词第 2<i><span class="de">Wann <strong>kommst</strong> du?</span> 你什么时候来？</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">第 0 位 · 不动</div><ul>
+          <li><div class="mm-l">ADUSO：aber · denn · und · sondern · oder<i><span class="de">…, aber ich <strong>komme</strong>.</span> ……但我会来。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">第 1 位 · 倒装</div><ul>
+          <li><div class="mm-l">deshalb · darum · trotzdem · dann · danach · außerdem · sonst<i><span class="de">Deshalb <strong>bleibe</strong> ich zu Hause.</span> 所以我待在家。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">从句：动词到最后</div><ul>
+          <li><div class="mm-l">weil · dass · wenn · als · ob · obwohl · bevor · nachdem · 疑问词<i><span class="de">…, weil ich müde <strong><u>bin</u></strong>.</span> ……因为我累了。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">从句在前</div><ul>
+          <li><div class="mm-l">动词，动词<i><span class="de">Wenn es <strong><u>regnet</u></strong>, <strong>bleibe</strong> ich zu Hause.</span> 如果下雨，我就待在家。</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">一句一个变位动词</div><ul>
+          <li><div class="mm-l">其余用原形 / 分词<i><span class="de">Ich <strong>muss</strong> <u>arbeiten</u>.</span> 我得工作。（不是 muss arbeite）</i></div></li>
+        </ul></li>
+        <li><div class="mm-n">动词框</div><ul>
+          <li><div class="mm-l">第 2 位 … 句尾<i><span class="de">Ich <strong>stehe</strong> um sieben <u>auf</u>.</span> 我七点起床。</i></div></li>
+          <li><div class="mm-l">Perfekt 也是框<i><span class="de">Ich <strong>bin</strong> um sieben <u>aufgestanden</u>.</span> 我七点起床了。</i></div></li>
+        </ul></li>
+      </ul>
     </div>
   </section>
 
@@ -4443,6 +4787,710 @@
     </details>
   </section>
 </article>
+
+  <!-- ==================== 易混淆对比（v44） ==================== -->
+
+  <article class="topic" data-id="y-satz" data-group="yihun" data-title="易混 ① 连接词 · 时间词" data-acc="off">
+    <header>
+      <span class="src">易混淆 · 2026-12-18 新建 · 卡片里「你写过」那一行都是你真实写错的句子</span>
+      <h2>易混淆 ①：连接词和时间词</h2>
+      <span class="sub">每组一张卡：一列一个词，各带例句。先看卡头那一句「怎么分」，再看例句</span>
+    </header>
+
+    <section>
+      <h3>一、什么时候：wann · wenn · als</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">wann · wenn · als</span><span class="vs-k">问时间 → <b>wann</b>　过去的一次 / 一段 → <b>als</b>　其余（每次、如果、将来）→ <b>wenn</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">wann</span><span class="m">什么时候？（问）</span><span class="de">Wann kommst du?</span><span class="z">你什么时候来？</span></div>
+          <div class="vs-c"><span class="w">wenn</span><span class="m">每当 · 如果 · 等到</span><span class="de">Wenn es regnet, bleibe ich zu Hause.</span><span class="z">如果下雨，我就待在家。</span></div>
+          <div class="vs-c"><span class="w">als</span><span class="m">过去那一次 / 那一段</span><span class="de">Als ich ein Kind war, habe ich viel gespielt.</span><span class="z">我小时候常常玩。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Wenn ich ein Kind war, …</span> → <span class="v">Als ich ein Kind war, …</span>（「小时候」是过去的一段，只发生一次 → als）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>二、把一句话装进另一句：wenn · ob · dass · das</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">wenn · ob</span><span class="vs-k">「如果……」→ <b>wenn</b>　「是不是……」→ <b>ob</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">wenn</span><span class="m">如果</span><span class="de">Wenn du Zeit hast, komm vorbei!</span><span class="z">你有时间就过来吧！</span></div>
+          <div class="vs-c"><span class="w">ob</span><span class="m">是不是、是否</span><span class="de">Ich weiß nicht, ob er kommt.</span><span class="z">我不知道他来不来。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Weißt du, das Auto ist alt?</span> → <span class="v">Weißt du, ob das Auto alt ist?</span>（你知道这车旧不旧吗？）</div>
+        <div class="vs-tip"><b>记法</b>　中文能说成「……还是不……」的，就用 ob。</div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">dass · das</span><span class="vs-k">能换成「这个 / 那个」→ <b>das</b>　能换成「……这件事」→ <b>dass</b>（动词到最后）</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">das</span><span class="m">这个、那个（冠词 · 代词）</span><span class="de">Das Buch ist gut. · Das weiß ich.</span><span class="z">这本书好。· 这个我知道。</span></div>
+          <div class="vs-c"><span class="w">dass</span><span class="m">说 / 想 / 知道 ＋ 一件事</span><span class="de">Ich glaube, dass er recht hat.</span><span class="z">我觉得他说得对。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">…, dass ich habe das gesagt.</span> → <span class="v">…, dass ich das gesagt habe.</span>（……我说过那句话。）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>三、因果：weil · denn · deshalb</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">weil · denn · deshalb / darum</span><span class="vs-k">意思都是因果，区别只在<b>动词放哪儿</b>：weil 到最后 · denn 不动 · deshalb 倒装</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">weil</span><span class="m">因为（从句，动词最后）</span><span class="de">Ich bleibe zu Hause, weil ich krank bin.</span><span class="z">我待在家，因为我病了。</span></div>
+          <div class="vs-c"><span class="w">denn</span><span class="m">因为（第 0 位，不动）</span><span class="de">Ich bleibe zu Hause, denn ich bin krank.</span><span class="z">我待在家，因为我病了。</span></div>
+          <div class="vs-c"><span class="w">deshalb · darum</span><span class="m">所以（第 1 位，倒装）</span><span class="de">Ich bin krank, deshalb bleibe ich zu Hause.</span><span class="z">我病了，所以待在家。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">deshalb ich bleibe</span> → <span class="v">deshalb bleibe ich</span> · <span class="x">…, weil ich arbeite muss.</span> → <span class="v">…, weil ich arbeiten muss.</span></div>
+        <div class="vs-tip"><b>记法</b>　weil / denn 后面是原因；deshalb / darum 后面是结果。</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>四、转折：aber · trotzdem · obwohl · sondern</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">aber · trotzdem · obwohl · sondern</span><span class="vs-k">「但是」三兄弟同 ③：aber 不动 · trotzdem 倒装 · obwohl 到最后。<b>sondern</b> 只在 nicht / kein 后面：不是……而是</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">aber</span><span class="m">但是</span><span class="de">Ich bin müde, aber ich gehe zum Kurs.</span><span class="z">我累，但我去上课。</span></div>
+          <div class="vs-c"><span class="w">trotzdem</span><span class="m">尽管这样，还是</span><span class="de">Ich bin müde, trotzdem gehe ich zum Kurs.</span><span class="z">我累，可还是去上课。</span></div>
+          <div class="vs-c"><span class="w">obwohl</span><span class="m">虽然</span><span class="de">Obwohl ich müde bin, gehe ich zum Kurs.</span><span class="z">虽然我累，我还是去上课。</span></div>
+          <div class="vs-c"><span class="w">sondern</span><span class="m">不是……而是</span><span class="de">Ich gehe nicht ins Kino, sondern ins Theater.</span><span class="z">我不去电影院，而是去剧院。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Trotzdem ich gehe …</span> → <span class="v">Trotzdem gehe ich …</span> · <span class="x">…, obwohl ich bin müde.</span> → <span class="v">…, obwohl ich müde bin.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>五、先后：vor · vorher · bevor ｜ nach · danach · nachdem</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">之前 · 之后</span><span class="vs-k">＋ 名词 → <b>介词</b>（vor / nach ＋ Dat）　自己站第 1 位 → <b>副词</b>（倒装）　＋ 一句话 → <b>连接词</b>（动词最后）</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">vor ＋ Dat</span><span class="m">在……之前（＋ 名词）</span><span class="de">vor dem Essen</span><span class="z">饭前</span></div>
+          <div class="vs-c"><span class="w">vorher</span><span class="m">在那之前（副词）</span><span class="de">Vorher wasche ich mir die Hände.</span><span class="z">在那之前我先洗手。</span></div>
+          <div class="vs-c"><span class="w">bevor</span><span class="m">在……之前（＋ 句子）</span><span class="de">Bevor ich esse, wasche ich mir die Hände.</span><span class="z">吃饭前我洗手。</span></div>
+          <div class="vs-c"><span class="w">nach ＋ Dat</span><span class="m">在……之后（＋ 名词）</span><span class="de">nach dem Essen</span><span class="z">饭后</span></div>
+          <div class="vs-c"><span class="w">danach</span><span class="m">在那之后（副词）</span><span class="de">Danach mache ich einen Spaziergang.</span><span class="z">然后我去散步。</span></div>
+          <div class="vs-c"><span class="w">nachdem</span><span class="m">在……之后（＋ 句子）</span><span class="de">Nachdem ich gegessen habe, gehe ich spazieren.</span><span class="z">吃完饭以后我去散步。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>六、时间介词：seit · vor · in · für · ab</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">seit · vor · in · für · ab</span><span class="vs-k">先问：这段时间和「现在」是什么关系？</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">seit ＋ Dat</span><span class="m">从过去一直到现在（还在继续）</span><span class="de">Ich wohne seit zwei Jahren in Wien.</span><span class="z">我在维也纳住了两年了（现在还住）。</span></div>
+          <div class="vs-c"><span class="w">vor ＋ Dat</span><span class="m">……以前（那件事已经结束）</span><span class="de">Ich bin vor zwei Jahren nach Wien gekommen.</span><span class="z">我两年前来的维也纳。</span></div>
+          <div class="vs-c"><span class="w">in ＋ Dat</span><span class="m">……以后（从现在往后算）</span><span class="de">In drei Wochen beginnt der B1-Kurs.</span><span class="z">三周后 B1 课开始。</span></div>
+          <div class="vs-c"><span class="w">für ＋ Akk</span><span class="m">计划待多久</span><span class="de">Ich fahre für eine Woche nach Graz.</span><span class="z">我去格拉茨待一周。</span></div>
+          <div class="vs-c"><span class="w">ab ＋ Dat</span><span class="m">从……起（往后一直）</span><span class="de">Ab Jänner mache ich den B1-Kurs.</span><span class="z">从一月起我上 B1 课。</span></div>
+        </div>
+        <div class="vs-tip"><b>记法</b>　seit ＋ 现在时：「我学了两年德语（还在学）」＝ Ich lerne seit zwei Jahren Deutsch.，不用 Perfekt。</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>七、schon · erst · noch · noch nicht · nicht mehr</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">schon · erst · noch</span><span class="vs-k">比预想的早 / 多 → <b>schon</b>　比预想的晚 / 少 → <b>erst</b>　还在继续 → <b>noch</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">schon</span><span class="m">已经</span><span class="de">Ich bin schon fertig.</span><span class="z">我已经做完了。</span></div>
+          <div class="vs-c"><span class="w">erst</span><span class="m">才</span><span class="de">Ich bin erst um 10 aufgestanden.</span><span class="z">我十点才起床。</span></div>
+          <div class="vs-c"><span class="w">noch</span><span class="m">还</span><span class="de">Ich habe noch Zeit.</span><span class="z">我还有时间。</span></div>
+          <div class="vs-c"><span class="w">noch nicht</span><span class="m">还没</span><span class="de">Ich habe noch nicht gegessen.</span><span class="z">我还没吃饭。</span></div>
+          <div class="vs-c"><span class="w">nicht mehr</span><span class="m">不再</span><span class="de">Ich rauche nicht mehr.</span><span class="z">我不抽烟了。</span></div>
+        </div>
+        <div class="vs-tip"><b>记法</b>　问 schon? 否定回答用 noch nicht：Bist du schon fertig? – Nein, noch nicht.（你做完了吗？——还没。）· erst ≠ zuerst（首先）。</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>小测：每空填一个词</h3>
+      <div class="quiz">
+        <div>Ich weiß nicht, <span class="blank"></span> er heute kommt.（我不知道他今天来不来。）</div>
+        <div><span class="blank"></span> ich jung war, habe ich in Shanghai gearbeitet.（我年轻时在上海工作过。）</div>
+        <div><span class="blank"></span> beginnt der Kurs?（课什么时候开始？）</div>
+        <div>Ich bin krank, <span class="blank"></span> bleibe ich zu Hause.（我病了，所以待在家。）</div>
+        <div>Ich habe Hunger, <span class="blank"></span> ich habe nichts gegessen.（我饿了，因为我什么都没吃。）</div>
+        <div>Er ist nicht mein Bruder, <span class="blank"></span> mein Cousin.（他不是我哥哥，而是我表哥。）</div>
+        <div>Ich wohne <span class="blank"></span> drei Jahren in Wien.（我在维也纳住了三年了。）</div>
+        <div>Es ist schon 10 Uhr? Ich bin <span class="blank"></span> aufgestanden!（已经十点了？我才起床！）</div>
+        <div><span class="blank"></span> ich esse, wasche ich mir die Hände.（吃饭前我洗手。）</div>
+        <div>Ich glaube, <span class="blank"></span> das Wetter morgen schön ist.（我觉得明天天气好。）</div>
+      </div>
+      <details class="answers"><summary>看答案</summary><p>1 <span class="de">ob</span> · 2 <span class="de">Als</span> · 3 <span class="de">Wann</span> · 4 <span class="de">deshalb / darum</span> · 5 <span class="de">denn</span> · 6 <span class="de">sondern</span> · 7 <span class="de">seit</span> · 8 <span class="de">erst / gerade</span> · 9 <span class="de">Bevor</span> · 10 <span class="de">dass</span></p></details>
+    </section>
+  </article>
+
+  <article class="topic" data-id="y-ort" data-group="yihun" data-title="易混 ② 地点 · 格" data-acc="off">
+    <header>
+      <span class="src">易混淆 · 2026-12-18 新建 · 卡片里「你写过」那一行都是你真实写错的句子</span>
+      <h2>易混淆 ②：地点和格</h2>
+      <span class="sub">在哪儿 / 去哪儿 / 从哪儿 · 在和放 · 跟 dich 还是 dir</span>
+    </header>
+
+    <section>
+      <h3>一、Wo · Wohin · Woher</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">Wo? · Wohin? · Woher?</span><span class="vs-k">在 → <span class="k3">Dat</span>　去 → <span class="k4">Akk</span>　从 → aus / von ＋ <span class="k3">Dat</span></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">Wo? 在哪儿</span><span class="m">＋ Dat</span><span class="de">Ich bin im Fitnesscenter.</span><span class="z">我在健身房。</span></div>
+          <div class="vs-c"><span class="w">Wohin? 去哪儿</span><span class="m">＋ Akk</span><span class="de">Ich gehe ins Fitnesscenter.</span><span class="z">我去健身房。</span></div>
+          <div class="vs-c"><span class="w">Woher? 从哪儿</span><span class="m">＋ Dat</span><span class="de">Ich komme aus dem Fitnesscenter.</span><span class="z">我从健身房出来。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich gehe in dem Fitnesscenter.</span> → <span class="v">Ich gehe ins Fitnesscenter.</span>（ins ＝ in das）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>二、「在」还是「放」：liegen ↔ legen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">在（状态）· 放（动作）</span><span class="vs-k">在：不规则，＋ <span class="k3">Dat</span>　放：规则，＋ <span class="k4">Akk</span>　形状决定用哪对：平躺 liegen · 立着 stehen · 挂着 hängen · 塞在里面 stecken</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">在 · liegen 躺着</span><span class="m">平放的东西</span><span class="de">Das Buch liegt auf dem Tisch.</span><span class="z">书在桌上。</span></div>
+          <div class="vs-c"><span class="w">放 · legen 平放</span><span class="m">把东西放平</span><span class="de">Ich lege das Buch auf den Tisch.</span><span class="z">我把书放到桌上。</span></div>
+          <div class="vs-c"><span class="w">在 · stehen 立着</span><span class="m">竖着、有脚的东西</span><span class="de">Die Sessel stehen in der Küche.</span><span class="z">椅子在厨房里。</span></div>
+          <div class="vs-c"><span class="w">放 · stellen 立放</span><span class="m">把东西立着放</span><span class="de">Ich stelle die Flasche in den Kühlschrank.</span><span class="z">我把瓶子放进冰箱。</span></div>
+          <div class="vs-c"><span class="w">在 · hängen 挂着</span><span class="m">挂在墙上、柜里</span><span class="de">Der Pullover hängt im Schrank.</span><span class="z">毛衣挂在柜子里。</span></div>
+          <div class="vs-c"><span class="w">放 · hängen 挂</span><span class="m">把东西挂起来</span><span class="de">Ich hänge das Bild an die Wand.</span><span class="z">我把画挂到墙上。</span></div>
+          <div class="vs-c"><span class="w">在 · stecken 塞在里面</span><span class="m">插着、塞在窄地方</span><span class="de">Das Geld steckt in der Geldbörse.</span><span class="z">钱在钱包里。</span></div>
+          <div class="vs-c"><span class="w">放 · stecken 塞进去</span><span class="m">把东西塞进去</span><span class="de">Ich stecke das Handy in die Tasche.</span><span class="z">我把手机塞进包里。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Der Pullover steckt im Schrank.</span> → <span class="v">hängt</span> · <span class="x">Das Geld steht in der Geldbörse.</span> → <span class="v">steckt</span> · <span class="x">Die Sessel hängt in der Küche.</span> → <span class="v">Die Sessel stehen in der Küche.</span></div>
+        <div class="vs-tip"><b>记法</b>　Perfekt：在 → gelegen · gestanden · gesessen · gehangen（🇦🇹 用 ist）｜ 放 → gelegt · gestellt · gesetzt · gehängt（用 hat）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>三、去哪儿：nach · in · zu · an · auf</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">去哪儿</span><span class="vs-k">先看<b>目的地是什么</b>：城市国家 nach · 走进去 in · 人和点 zu · 水边 an · 岛山乡下 auf</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">nach</span><span class="m">城市、没冠词的国家、回家</span><span class="de">Ich fahre nach Salzburg.</span><span class="z">我去萨尔茨堡。</span></div>
+          <div class="vs-c"><span class="w">in ＋ Akk</span><span class="m">进到里面；带冠词的国家</span><span class="de">Ich fahre in die Schweiz.</span><span class="z">我去瑞士。</span></div>
+          <div class="vs-c"><span class="w">zu ＋ Dat</span><span class="m">去某人那儿、去某个点</span><span class="de">Ich gehe zum Arzt. · Ich gehe zur Bank.</span><span class="z">我去看医生。· 我去银行。</span></div>
+          <div class="vs-c"><span class="w">an ＋ Akk</span><span class="m">水边</span><span class="de">Wir fahren ans Meer.</span><span class="z">我们去海边。</span></div>
+          <div class="vs-c"><span class="w">auf ＋ Akk</span><span class="m">岛、山、乡下；🇦🇹 银行、邮局</span><span class="de">Ich gehe auf die Bank.</span><span class="z">我去银行（奥地利说法）。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich fahre nach der Schweiz.</span> → <span class="v">Ich fahre in die Schweiz.</span>（die Schweiz 带冠词 → in）</div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">zu Hause · nach Hause · daheim</span><span class="vs-k">在家 <b>zu</b> · 回家 <b>nach</b>　Hause 大写</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">zu Hause</span><span class="m">在家</span><span class="de">Ich bin zu Hause.</span><span class="z">我在家。</span></div>
+          <div class="vs-c"><span class="w">nach Hause</span><span class="m">回家</span><span class="de">Ich gehe nach Hause.</span><span class="z">我回家。</span></div>
+          <div class="vs-c"><span class="w">daheim 🇦🇹</span><span class="m">在家（奥地利口语）</span><span class="de">Bist du heute daheim?</span><span class="z">你今天在家吗？</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">bei Tim zu hause</span> → <span class="v">bei Tim zu Hause</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>四、在哪儿：an · auf · in</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">an · auf · in ＋ Dat</span><span class="vs-k">贴着竖面 / 边上 → <b>an</b>　压在平面上 → <b>auf</b>　在里面 → <b>in</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">an</span><span class="m">贴着（墙、窗、门、边上）</span><span class="de">Das Bild hängt an der Wand.</span><span class="z">画挂在墙上。</span></div>
+          <div class="vs-c"><span class="w">auf</span><span class="m">在（平面）上</span><span class="de">Das Buch liegt auf dem Schreibtisch.</span><span class="z">书在书桌上。</span></div>
+          <div class="vs-c"><span class="w">in</span><span class="m">在里面</span><span class="de">Das Handy steckt in der Tasche.</span><span class="z">手机在包里。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Mein Deutschbuch liegt an / im Schreibtisch.</span> → <span class="v">… auf dem Schreibtisch.</span> · <span class="x">Ich stecke es auf die Tasche.</span> → <span class="v">… in die Tasche.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>五、从哪儿：aus · von（别和 auf 混）</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">aus · von · auf</span><span class="vs-k">从里面出来 → <b>aus</b>　从人 / 从某个点 → <b>von</b>　auf ＝ 在上面，不是「从」</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">aus ＋ Dat</span><span class="m">从里面出来；来自（国家）</span><span class="de">Ein Kind läuft aus der Schule.</span><span class="z">一个孩子从学校里跑出来。</span></div>
+          <div class="vs-c"><span class="w">von ＋ Dat</span><span class="m">从某人那儿、从某个点</span><span class="de">Ich komme vom Arzt.</span><span class="z">我从医生那儿来。</span></div>
+          <div class="vs-c"><span class="w">auf ＋ Dat</span><span class="m">在……上（地点）</span><span class="de">Das Kind ist auf dem Spielplatz.</span><span class="z">孩子在游乐场。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ein Kind auf der Schule.</span> → <span class="v">Ein Kind läuft aus der Schule.</span> · <span class="x">aus den Bank</span> → <span class="v">aus der Bank</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>六、方向小词：rein · raus · rauf · runter</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">rein · raus · rauf · runter</span><span class="vs-k">站在<b>说话人</b>的位置看</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">rein</span><span class="m">进来 / 进去</span><span class="de">Komm rein!</span><span class="z">进来！</span></div>
+          <div class="vs-c"><span class="w">raus</span><span class="m">出来 / 出去</span><span class="de">Bring den Müll raus!</span><span class="z">把垃圾拿出去！</span></div>
+          <div class="vs-c"><span class="w">rauf</span><span class="m">上来 / 上去</span><span class="de">Komm rauf!</span><span class="z">上来！</span></div>
+          <div class="vs-c"><span class="w">runter</span><span class="m">下来 / 下去</span><span class="de">Fall nicht runter!</span><span class="z">别掉下去！</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Komm raus!</span> → <span class="v">Komm rauf! / Komm rein!</span> · <span class="x">Fall nicht rüber!</span> → <span class="v">Fall nicht runter!</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>七、「我 ＋ 动词 ＋ 你」：dich 还是 dir</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">＋ Akk · ＋ Dat</span><span class="vs-k">中文都是「我问你 / 我帮你」，德语<b>看动词</b>：大多数 → <span class="k4">dich</span>　帮谢答贺、gefallen 这几个 → <span class="k3">dir</span></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">＋ Akk（dich · ihn）</span><span class="m">fragen 问 · anrufen 打电话 · besuchen 拜访 · sehen 看见</span><span class="de">Ich frage dich. · Ich rufe dich an.</span><span class="z">我问你。· 我给你打电话。</span></div>
+          <div class="vs-c"><span class="w">＋ Dat（dir · ihm）</span><span class="m">helfen 帮 · danken 谢 · antworten 回答 · gefallen 让…喜欢</span><span class="de">Ich helfe dir. · Das gefällt mir.</span><span class="z">我帮你。· 我喜欢这个。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich frage dir.</span> → <span class="v">dich</span> · <span class="x">Ich rufe dir an.</span> → <span class="v">dich</span> · <span class="x">Ich helfe ihn.</span> → <span class="v">ihm</span> · <span class="x">Ich gefalle die Wohnung.</span> → <span class="v">Die Wohnung gefällt mir.</span></div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">mich · mir（反身）</span><span class="vs-k">只有自己 → <b>mich</b>　后面还有一个宾语 → <b>mir</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">mich</span><span class="m">只有自己</span><span class="de">Ich wasche mich.</span><span class="z">我洗澡。</span></div>
+          <div class="vs-c"><span class="w">mir</span><span class="m">还有别的宾语</span><span class="de">Ich wasche mir die Hände.</span><span class="z">我洗手。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich wünsche mich …</span> → <span class="v">Ich wünsche mir …（后面还有「想要的东西」）· Ich wasche sich. → Ich wasche mich.</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>小测：每空填一个词</h3>
+      <div class="quiz">
+        <div>Ich gehe heute <span class="blank"></span> Kino.（我今天去电影院。）</div>
+        <div>Ich bin heute <span class="blank"></span> Kino.（我今天在电影院。）</div>
+        <div>Das Buch <span class="blank"></span> auf dem Tisch.（书在桌上。）</div>
+        <div>Ich <span class="blank"></span> das Buch auf den Tisch.（我把书放到桌上。）</div>
+        <div>Wir fahren im Sommer <span class="blank"></span> Italien.（我们夏天去意大利。）</div>
+        <div>Wir fahren im Sommer <span class="blank"></span> Türkei.（我们夏天去土耳其。）</div>
+        <div>Ich gehe morgen <span class="blank"></span> Zahnarzt.（我明天去看牙医。）</div>
+        <div>Kannst du <span class="blank"></span> helfen?（你能帮我吗？）</div>
+        <div>Ich rufe <span class="blank"></span> morgen an.（我明天给你打电话。）</div>
+        <div>Um 18 Uhr gehe ich <span class="blank"></span> Hause.（我六点回家。）</div>
+      </div>
+      <details class="answers"><summary>看答案</summary><p>1 <span class="de">ins</span> · 2 <span class="de">im</span> · 3 <span class="de">liegt</span> · 4 <span class="de">lege</span> · 5 <span class="de">nach</span> · 6 <span class="de">in die</span> · 7 <span class="de">zum</span> · 8 <span class="de">mir</span> · 9 <span class="de">dich</span> · 10 <span class="de">nach</span></p></details>
+    </section>
+  </article>
+
+  <article class="topic" data-id="y-verb" data-group="yihun" data-title="易混 ③ 动词形式" data-acc="off">
+    <header>
+      <span class="src">易混淆 · 2026-12-18 新建 · 卡片里「你写过」那一行都是你真实写错的句子</span>
+      <h2>易混淆 ③：动词形式</h2>
+      <span class="sub">有没有两点 · werden 的四张脸 · haben 还是 sein · 不必和不许 · 带不带 sich</span>
+    </header>
+
+    <section>
+      <h3>一、有没有两点：hatte ↔ hätte</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">没点 · 有两点</span><span class="vs-k">没点 ＝ <b>过去真的发生了</b>　有两点 ＝ <b>愿望、客气、假如</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">hatte</span><span class="m">过去有</span><span class="de">Ich hatte keine Zeit.</span><span class="z">我那时没时间。</span></div>
+          <div class="vs-c"><span class="w">hätte</span><span class="m">希望有 · 客气地要</span><span class="de">Ich hätte gern einen Kaffee.</span><span class="z">我想要杯咖啡。</span></div>
+          <div class="vs-c"><span class="w">war</span><span class="m">过去是</span><span class="de">Ich war krank.</span><span class="z">我那时病了。</span></div>
+          <div class="vs-c"><span class="w">wäre</span><span class="m">要是……就好了</span><span class="de">Das wäre schön!</span><span class="z">那就太好了！</span></div>
+          <div class="vs-c"><span class="w">konnte</span><span class="m">过去能</span><span class="de">Ich konnte nicht kommen.</span><span class="z">我那时来不了。</span></div>
+          <div class="vs-c"><span class="w">könnte</span><span class="m">能不能（客气）· 可以（建议）</span><span class="de">Könnten Sie mir helfen?</span><span class="z">您能帮我一下吗？</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Koennen sie bitte …</span> → <span class="v">Könnten Sie bitte …</span>（客气用 ö；Sie 大写）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>二、werden 的四张脸</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">werden · würde · wurde</span><span class="vs-k">看<b>后面跟什么</b>：名词 / 形容词 → 变成　原形 → 将来　分词 → 被动　würde ＋ 原形 → 愿望</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">werden ＋ 名词 / 形容词</span><span class="m">变成</span><span class="de">Er wird Lehrer. · Es wird kalt.</span><span class="z">他要当老师了。· 天变冷了。</span></div>
+          <div class="vs-c"><span class="w">werden ＋ 原形</span><span class="m">将来</span><span class="de">Ich werde dich anrufen.</span><span class="z">我会给你打电话。</span></div>
+          <div class="vs-c"><span class="w">werden ＋ 分词</span><span class="m">被动</span><span class="de">Das Haus wird gebaut.</span><span class="z">房子正在盖。</span></div>
+          <div class="vs-c"><span class="w">würde ＋ 原形</span><span class="m">很想、客气</span><span class="de">Ich würde gern reisen.</span><span class="z">我很想去旅行。</span></div>
+          <div class="vs-c"><span class="w">wurde</span><span class="m">过去「变成了」</span><span class="de">Es wurde dunkel.</span><span class="z">天黑了。</span></div>
+        </div>
+        <div class="vs-tip"><b>记法</b>　bekommen ≠ become：bekommen ＝ 得到（Ich bekomme ein Paket. 我收到一个包裹。）；「变成」用 werden。</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>三、同一辆车：Perfekt · Passiv · lassen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">我修了 · 车在修 · 我找人修</span><span class="vs-k">看第 2 位：<b>habe</b> … 分词 · <b>wird</b> … 分词 · <b>lasse</b> … 原形</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">Perfekt</span><span class="m">我修好了（自己修的）</span><span class="de">Ich habe das Auto repariert.</span><span class="z">我把车修了。</span></div>
+          <div class="vs-c"><span class="w">Passiv</span><span class="m">车正在被修（不说谁修）</span><span class="de">Das Auto wird repariert.</span><span class="z">车正在修。</span></div>
+          <div class="vs-c"><span class="w">lassen</span><span class="m">我找别人修</span><span class="de">Ich lasse das Auto reparieren.</span><span class="z">我找人修车。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>四、Perfekt：haben 还是 sein</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">haben · sein</span><span class="vs-k">换地方 · 换状态 · sein / bleiben → <b>sein</b>　其余（包括所有反身动词）→ <b>haben</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">sein</span><span class="m">上车、起床、睡着、搬家</span><span class="de">Ich bin eingestiegen. · Ich bin eingeschlafen.</span><span class="z">我上车了。· 我睡着了。</span></div>
+          <div class="vs-c"><span class="w">haben</span><span class="m">购物、吃、高兴 ……</span><span class="de">Ich habe eingekauft. · Ich habe mich gefreut.</span><span class="z">我买了东西。· 我很高兴。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">habe eingestiegen / aufgestanden</span> → <span class="v">bin …</span> · <span class="x">Ich war eingeschlafen.</span> → <span class="v">Ich bin eingeschlafen.</span>（Perfekt 助动词用现在时）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>五、不必 ≠ 不许：müssen · dürfen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">nicht müssen · nicht dürfen</span><span class="vs-k">「不用」→ <b>nicht müssen</b>　「不许」→ <b>nicht dürfen</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">muss</span><span class="m">必须</span><span class="de">Ich muss heute arbeiten.</span><span class="z">我今天必须工作。</span></div>
+          <div class="vs-c"><span class="w">muss nicht</span><span class="m">不必（可以不做）</span><span class="de">Du musst nicht kommen.</span><span class="z">你不用来。</span></div>
+          <div class="vs-c"><span class="w">darf</span><span class="m">可以（被允许）</span><span class="de">Hier darf man parken.</span><span class="z">这里可以停车。</span></div>
+          <div class="vs-c"><span class="w">darf nicht</span><span class="m">不许</span><span class="de">Hier darf man nicht rauchen.</span><span class="z">这里不许抽烟。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>六、想要 · 喜欢：will · möchte · mag · gern</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">will · möchte · mag</span><span class="vs-k">will 直接 · möchte 客气 · mag 喜欢（＋ 名词）· gern 喜欢做（＋ 动词）</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">will</span><span class="m">我要（直接、坚决）</span><span class="de">Ich will nach Hause!</span><span class="z">我要回家！</span></div>
+          <div class="vs-c"><span class="w">möchte</span><span class="m">我想要（客气）</span><span class="de">Ich möchte einen Kaffee.</span><span class="z">我想要杯咖啡。</span></div>
+          <div class="vs-c"><span class="w">mag</span><span class="m">喜欢（人、东西）</span><span class="de">Ich mag Kaffee.</span><span class="z">我喜欢咖啡。</span></div>
+          <div class="vs-c"><span class="w">gern ＋ 动词</span><span class="m">喜欢做</span><span class="de">Ich trinke gern Kaffee.</span><span class="z">我喜欢喝咖啡。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich möcht …</span> → <span class="v">Ich möchte …</span> · Ich will … ≠ 英语 will（将要）：将来用 Ich werde …</div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">soll · sollte</span><span class="vs-k">soll ＝ 别人要求我（转述）　sollte ＝ 我建议你</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">soll</span><span class="m">别人说我该……</span><span class="de">Der Arzt sagt, ich soll mehr schlafen.</span><span class="z">医生说我该多睡觉。</span></div>
+          <div class="vs-c"><span class="w">sollte</span><span class="m">我建议……</span><span class="de">Du solltest mehr schlafen.</span><span class="z">你应该多睡觉。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>七、带不带 sich，意思不一样</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">带 sich · 不带 sich</span><span class="vs-k">同一个动词，带 sich 常常是另一个意思</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">umziehen</span><span class="m">搬家（用 sein）</span><span class="de">Ich bin nach Wien umgezogen.</span><span class="z">我搬到了维也纳。</span></div>
+          <div class="vs-c"><span class="w">sich umziehen</span><span class="m">换衣服</span><span class="de">Ich ziehe mich um.</span><span class="z">我换衣服。</span></div>
+          <div class="vs-c"><span class="w">ausrasten</span><span class="m">发火、失控</span><span class="de">Er ist total ausgerastet.</span><span class="z">他彻底发火了。</span></div>
+          <div class="vs-c"><span class="w">sich ausrasten 🇦🇹</span><span class="m">休息</span><span class="de">Ich muss mich kurz ausrasten.</span><span class="z">我得歇一会儿。</span></div>
+          <div class="vs-c"><span class="w">ärgern</span><span class="m">惹别人生气</span><span class="de">Er ärgert seine Schwester.</span><span class="z">他惹他妹妹生气。</span></div>
+          <div class="vs-c"><span class="w">sich ärgern</span><span class="m">自己生气</span><span class="de">Ich ärgere mich über den Stau.</span><span class="z">我因为堵车生气。</span></div>
+        </div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">sich freuen auf · über</span><span class="vs-k"><b>auf</b> 向前看（还没发生）　<b>über</b> 看眼前（已经有了）</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">sich freuen auf ＋ Akk</span><span class="m">盼着</span><span class="de">Ich freue mich auf das Wochenende.</span><span class="z">我盼着周末。</span></div>
+          <div class="vs-c"><span class="w">sich freuen über ＋ Akk</span><span class="m">为……高兴</span><span class="de">Ich freue mich über dein Geschenk.</span><span class="z">收到你的礼物我很高兴。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>小测：每空填一个词</h3>
+      <div class="quiz">
+        <div>Ich <span class="blank"></span> gern einen Tee.（我想要杯茶，客气。）</div>
+        <div>Gestern <span class="blank"></span> ich keine Zeit.（我昨天没时间。）</div>
+        <div>Das Auto <span class="blank"></span> morgen repariert.（车明天修。）</div>
+        <div>Ich <span class="blank"></span> mein Handy reparieren.（我找人修手机。）</div>
+        <div>Ich <span class="blank"></span> gestern nach Graz gefahren.（我昨天去了格拉茨。）</div>
+        <div>Morgen ist Feiertag, du <span class="blank"></span> nicht arbeiten.（明天是假日，你不用上班。）</div>
+        <div>Im Kurs <span class="blank"></span> man nicht telefonieren.（上课不许打电话。）</div>
+        <div>Ich freue mich <span class="blank"></span> die Ferien.（我盼着放假。）</div>
+        <div>Er <span class="blank"></span> Arzt.（他要当医生了。）</div>
+        <div>Ich ziehe <span class="blank"></span> schnell um.（我快速换个衣服。）</div>
+      </div>
+      <details class="answers"><summary>看答案</summary><p>1 <span class="de">hätte / möchte</span> · 2 <span class="de">hatte</span> · 3 <span class="de">wird</span> · 4 <span class="de">lasse</span> · 5 <span class="de">bin</span> · 6 <span class="de">musst</span> · 7 <span class="de">darf</span> · 8 <span class="de">auf</span> · 9 <span class="de">wird</span> · 10 <span class="de">mich</span></p></details>
+    </section>
+  </article>
+
+  <article class="topic" data-id="y-klein" data-group="yihun" data-title="易混 ④ 小词" data-acc="off">
+    <header>
+      <span class="src">易混淆 · 2026-12-18 新建 · 卡片里「你写过」那一行都是你真实写错的句子</span>
+      <h2>易混淆 ④：小词</h2>
+      <span class="sub">kein / nicht · doch · viel / viele · sie / Sie / ihr / Ihr · als / wie · welch- / was für</span>
+    </header>
+
+    <section>
+      <h3>一、否定和回答：kein · nicht · doch</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">kein · nicht</span><span class="vs-k">否定<b>名词</b>（ein 或没冠词的）→ <b>kein</b>　其余 → <b>nicht</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">kein</span><span class="m">否定名词</span><span class="de">Ich habe keine Zeit. · Das ist kein Problem.</span><span class="z">我没时间。· 没问题。</span></div>
+          <div class="vs-c"><span class="w">nicht</span><span class="m">否定动词、形容词、带 der 的名词</span><span class="de">Ich komme nicht. · Das ist nicht teuer.</span><span class="z">我不来。· 这不贵。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich habe nicht Zeit.</span> → <span class="v">Ich habe keine Zeit.</span></div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">ja · nein · doch</span><span class="vs-k">问句里有 nicht / kein，你想说「不，我是……」→ <b>doch</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">ja</span><span class="m">回答肯定问句：是</span><span class="de">Kommst du? – Ja.</span><span class="z">你来吗？——来。</span></div>
+          <div class="vs-c"><span class="w">nein</span><span class="m">否定</span><span class="de">Kommst du? – Nein.</span><span class="z">你来吗？——不来。</span></div>
+          <div class="vs-c"><span class="w">doch</span><span class="m">反驳否定问句：（不，）我来</span><span class="de">Kommst du nicht? – Doch!</span><span class="z">你不来吗？——来啊！</span></div>
+        </div>
+        <div class="vs-tip"><b>记法</b>　中文「对，我不来」→ Nein.　中文「不，我来」→ Doch!</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>二、viel · viele</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">viel · viele</span><span class="vs-k">数不清的 ＋ 单数 → <b>viel</b>　数得清的 ＋ 复数 → <b>viele</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">viel</span><span class="m">很多（不可数）</span><span class="de">viel Geld · viel Zeit</span><span class="z">很多钱 · 很多时间</span></div>
+          <div class="vs-c"><span class="w">viele</span><span class="m">很多（可数，复数）</span><span class="de">viele Freunde · viele Länder</span><span class="z">很多朋友 · 很多国家</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">viel Freunde</span> → <span class="v">viele Freunde</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h3>三、长得像的五个：sie · Sie · ihr · Ihr- · Ihnen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">sie · Sie · ihr · Ihr · Ihnen</span><span class="vs-k">大写 ＝ <b>您</b>（写信全文不变）。小写 sie 看动词：-t ＝ 她，-en ＝ 他们</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">sie</span><span class="m">她（动词 -t）/ 他们（动词 -en）</span><span class="de">Anna kommt heute, sie hat Zeit.</span><span class="z">Anna 今天来，她有时间。</span></div>
+          <div class="vs-c"><span class="w">Sie</span><span class="m">您</span><span class="de">Haben Sie Zeit?</span><span class="z">您有时间吗？</span></div>
+          <div class="vs-c"><span class="w">ihr</span><span class="m">① 你们 ② 她的 ③ 给她</span><span class="de">Habt ihr Zeit? · ihr Sohn · Ich helfe ihr.</span><span class="z">你们有空吗？· 她儿子 · 我帮她。</span></div>
+          <div class="vs-c"><span class="w">Ihr-</span><span class="m">您的</span><span class="de">Ist das Ihr Schlüssel?</span><span class="z">这是您的钥匙吗？</span></div>
+          <div class="vs-c"><span class="w">Ihnen</span><span class="m">给您（第三格）</span><span class="de">Ich bringe Ihnen den Schlüssel.</span><span class="z">我给您拿钥匙。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich bringe Sie den Schlüssel.</span> → <span class="v">Ich bringe Ihnen den Schlüssel.</span> · <span class="x">in deinen Postkasten</span> → <span class="v">in Ihren Postkasten</span>（对 Sie 的信里别滑回 du）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>四、比较：als · wie</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">als · so … wie · wie</span><span class="vs-k">不一样 → 比较级 ＋ <b>als</b>　一样 → <b>so</b> ＋ 原级 ＋ <b>wie</b>　像 → <b>wie</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">als</span><span class="m">比……更</span><span class="de">Wien ist größer als Graz.</span><span class="z">维也纳比格拉茨大。</span></div>
+          <div class="vs-c"><span class="w">so … wie</span><span class="m">和……一样</span><span class="de">Graz ist nicht so groß wie Wien.</span><span class="z">格拉茨没有维也纳大。</span></div>
+          <div class="vs-c"><span class="w">wie</span><span class="m">像</span><span class="de">Er sieht aus wie ein Lehrer.</span><span class="z">他看起来像个老师。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">größer wie</span> → <span class="v">größer als</span> · <span class="x">so groß als</span> → <span class="v">so groß wie</span> · <span class="x">aussehen wie einen Lehrer</span> → <span class="v">wie ein Lehrer</span>（wie 后面跟主语一样用第一格）</div>
+        <div class="vs-tip"><b>记法</b>　als 还有一个意思「当……时（过去）」→ 见 <a class="go" href="#y-satz">易混淆 ①</a>。</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>五、问东西：welch- · was für</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">welch- · was für ein</span><span class="vs-k">从眼前几个里<b>挑一个</b> → welch-　问<b>什么类型</b> → was für ein</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">welch-</span><span class="m">哪一个</span><span class="de">Welchen Pulli nimmst du? – Den roten.</span><span class="z">你要哪件毛衣？——红的那件。</span></div>
+          <div class="vs-c"><span class="w">was für ein</span><span class="m">什么样的</span><span class="de">Was für ein Auto hast du? – Einen Kombi.</span><span class="z">你有什么样的车？——一辆旅行车。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>六、man · Mann · gern / lieber / am liebsten</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">man · der Mann</span><span class="vs-k">一个 n ＝ 「人们」（小写，动词像 er）· 两个 n ＝ 男人</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">man</span><span class="m">人们、大家</span><span class="de">Hier spricht man Deutsch.</span><span class="z">这里说德语。</span></div>
+          <div class="vs-c"><span class="w">der Mann</span><span class="m">男人、丈夫</span><span class="de">Mein Mann arbeitet heute.</span><span class="z">我丈夫今天上班。</span></div>
+        </div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">gern · lieber · am liebsten</span><span class="vs-k">喜欢 → 更喜欢 → 最喜欢（gern 没有 gerner）</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">gern</span><span class="m">喜欢</span><span class="de">Ich trinke gern Tee.</span><span class="z">我喜欢喝茶。</span></div>
+          <div class="vs-c"><span class="w">lieber</span><span class="m">更喜欢</span><span class="de">Ich trinke lieber Kaffee.</span><span class="z">我更喜欢喝咖啡。</span></div>
+          <div class="vs-c"><span class="w">am liebsten</span><span class="m">最喜欢</span><span class="de">Am liebsten trinke ich Kakao.</span><span class="z">我最喜欢喝可可。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>小测：每空填一个词</h3>
+      <div class="quiz">
+        <div>Ich habe <span class="blank"></span> Auto.（我没有车。）</div>
+        <div>Ich fahre heute <span class="blank"></span> .（我今天不开车。）</div>
+        <div>Hast du keinen Hunger? – <span class="blank"></span> , ich habe Hunger!（你不饿吗？——饿啊！）</div>
+        <div>Ich habe <span class="blank"></span> Freunde in Wien.（我在维也纳有很多朋友。）</div>
+        <div>Ich habe nicht <span class="blank"></span> Zeit.（我没多少时间。）</div>
+        <div>Frau Berger, kann ich <span class="blank"></span> helfen?（Berger 女士，我能帮您吗？）</div>
+        <div>Mein Bruder ist älter <span class="blank"></span> ich.（我哥哥比我大。）</div>
+        <div>Ich bin so groß <span class="blank"></span> meine Mutter.（我和我妈妈一样高。）</div>
+        <div><span class="blank"></span> Kleid gefällt dir? – Das blaue.（你喜欢哪条裙子？——蓝的那条。）</div>
+        <div>Ich trinke gern Tee, aber <span class="blank"></span> trinke ich Kaffee.（我喜欢喝茶，但更喜欢喝咖啡。）</div>
+      </div>
+      <details class="answers"><summary>看答案</summary><p>1 <span class="de">kein</span> · 2 <span class="de">nicht</span> · 3 <span class="de">Doch</span> · 4 <span class="de">viele</span> · 5 <span class="de">viel</span> · 6 <span class="de">Ihnen</span> · 7 <span class="de">als</span> · 8 <span class="de">wie</span> · 9 <span class="de">Welches</span> · 10 <span class="de">lieber</span></p></details>
+    </section>
+  </article>
+
+  <article class="topic" data-id="y-wort" data-group="yihun" data-title="易混 ⑤ 近义词 · 形近词" data-acc="off">
+    <header>
+      <span class="src">易混淆 · 2026-12-18 新建 · 卡片里「你写过」那一行都是你真实写错的句子</span>
+      <h2>易混淆 ⑤：意思近、长得像的词</h2>
+      <span class="sub">中文是同一个词、德语分好几个的；长得像、意思完全不同的</span>
+    </header>
+
+    <section>
+      <h3>一、知道 · 认识 · 会：kennen · wissen · können</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">kennen · wissen · können</span><span class="vs-k">＋ 人 / 地方 / 名词 → <b>kennen</b>　＋ 一件事、答案 → <b>wissen</b>　会一项本事 → <b>können</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">kennen</span><span class="m">认识、熟悉</span><span class="de">Ich kenne Anna. · Kennst du Graz?</span><span class="z">我认识 Anna。· 你熟悉格拉茨吗？</span></div>
+          <div class="vs-c"><span class="w">wissen</span><span class="m">知道（事情）</span><span class="de">Ich weiß, wo sie wohnt. · Das weiß ich nicht.</span><span class="z">我知道她住哪儿。· 这我不知道。</span></div>
+          <div class="vs-c"><span class="w">können</span><span class="m">会（技能）</span><span class="de">Ich kann Deutsch. · Ich kann schwimmen.</span><span class="z">我会德语。· 我会游泳。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>二、说：sagen · sprechen · reden · erzählen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">sagen · sprechen · reden · erzählen</span><span class="vs-k">说<b>内容</b> sagen · 说<b>语言</b>、和谁谈 sprechen · <b>聊</b> reden · <b>讲经历</b> erzählen</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">sagen</span><span class="m">说（具体的话）</span><span class="de">Was sagst du?</span><span class="z">你说什么？</span></div>
+          <div class="vs-c"><span class="w">sprechen</span><span class="m">讲（语言）、和……谈</span><span class="de">Ich spreche Deutsch. · Ich spreche mit dem Chef.</span><span class="z">我说德语。· 我和老板谈。</span></div>
+          <div class="vs-c"><span class="w">reden</span><span class="m">聊、谈（口语）</span><span class="de">Wir reden über das Wetter.</span><span class="z">我们聊天气。</span></div>
+          <div class="vs-c"><span class="w">erzählen</span><span class="m">讲述（故事、经历）</span><span class="de">Erzähl mal von deinem Urlaub!</span><span class="z">讲讲你的假期吧！</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>三、借 · 租：leihen · ausborgen · mieten</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">leihen · ausborgen · mieten</span><span class="vs-k">借给谁、向谁借，看<b>第三格</b>：dir ＝ 借给你 · mir ＝ 借给我；要付钱 → <b>mieten</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">leihen</span><span class="m">借（出 / 入）</span><span class="de">Ich leihe dir mein Rad.</span><span class="z">我把自行车借给你。</span></div>
+          <div class="vs-c"><span class="w">ausborgen 🇦🇹</span><span class="m">借（奥地利口语，同 leihen）</span><span class="de">Kannst du mir dein Rad ausborgen?</span><span class="z">你能把自行车借我吗？</span></div>
+          <div class="vs-c"><span class="w">sich (Dat) leihen</span><span class="m">借来给自己用</span><span class="de">Ich leihe mir ein Buch.</span><span class="z">我借一本书。</span></div>
+          <div class="vs-c"><span class="w">mieten</span><span class="m">租（付钱）</span><span class="de">Wir mieten ein Auto.</span><span class="z">我们租辆车。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>四、去 · 看：gehen · fahren · fliegen ｜ besuchen · besichtigen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">gehen · fahren · fliegen</span><span class="vs-k">中文都是「去」，德语看<b>怎么去</b></span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">gehen</span><span class="m">走路去（近）</span><span class="de">Ich gehe zum Supermarkt.</span><span class="z">我去超市（走着去）。</span></div>
+          <div class="vs-c"><span class="w">fahren</span><span class="m">坐车、开车去</span><span class="de">Ich fahre nach Salzburg.</span><span class="z">我去萨尔茨堡（坐车）。</span></div>
+          <div class="vs-c"><span class="w">fliegen</span><span class="m">坐飞机去</span><span class="de">Ich fliege nach China.</span><span class="z">我飞回中国。</span></div>
+        </div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">besuchen · besichtigen</span><span class="vs-k">看<b>人</b>、上课 → besuchen　参观<b>景点、房子</b> → besichtigen</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">besuchen</span><span class="m">拜访、去（课）</span><span class="de">Ich besuche meine Freundin. · Ich besuche einen Kurs.</span><span class="z">我去看朋友。· 我上一门课。</span></div>
+          <div class="vs-c"><span class="w">besichtigen</span><span class="m">参观</span><span class="de">Wir besichtigen den Stephansdom.</span><span class="z">我们参观斯特凡大教堂。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>五、「花」：kosten · ausgeben · dauern · brauchen · verbringen</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">花钱 · 花时间</span><span class="vs-k">先问<b>主语是谁</b>（左列 ＝ 东西做主语，右列 ＝ 人做主语）：东西 / 事情做主语 → kosten · dauern　人做主语 → ausgeben · brauchen · verbringen</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">kosten</span><span class="m">东西值多少钱</span><span class="de">Das Handy kostet 300 Euro.</span><span class="z">这部手机 300 欧。</span></div>
+          <div class="vs-c"><span class="w">ausgeben</span><span class="m">人花钱</span><span class="de">Ich gebe viel Geld für Essen aus.</span><span class="z">我在吃上花很多钱。</span></div>
+          <div class="vs-c"><span class="w">dauern</span><span class="m">事情要多久</span><span class="de">Der Kurs dauert zwei Stunden.</span><span class="z">课上两个小时。</span></div>
+          <div class="vs-c"><span class="w">brauchen</span><span class="m">人需要多久</span><span class="de">Ich brauche 20 Minuten zur Arbeit.</span><span class="z">我上班路上要 20 分钟。</span></div>
+          <div class="vs-c"><span class="w">verbringen</span><span class="m">人度过（时间）</span><span class="de">Ich verbringe das Wochenende in Graz.</span><span class="z">我在格拉茨过周末。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">Ich verbringe viel Geld.</span> → <span class="v">Ich gebe viel Geld aus.</span>（verbringen 只管时间）</div>
+      </div>
+    </section>
+
+    <section>
+      <h3>六、-fallen 三兄弟 · -hören 四兄弟</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">gefallen · einfallen · auffallen</span><span class="vs-k">都 ＋ <span class="k3">Dat</span>，主语是东西：让我喜欢 · 让我想起 · 让我注意到</span></div>
+        <div class="vs-g c3">
+          <div class="vs-c"><span class="w">gefallen</span><span class="m">让……喜欢</span><span class="de">Wien gefällt mir.</span><span class="z">我喜欢维也纳。</span></div>
+          <div class="vs-c"><span class="w">einfallen</span><span class="m">突然想起</span><span class="de">Mir fällt ein: Ich muss arbeiten!</span><span class="z">我突然想起来：我得上班！</span></div>
+          <div class="vs-c"><span class="w">auffallen</span><span class="m">引起注意（＝ bemerken）</span><span class="de">Mir ist aufgefallen, dass Wien sauber ist.</span><span class="z">我注意到维也纳很干净。</span></div>
+        </div>
+        <div class="vs-x"><b>你写过</b>　<span class="x">einfallen ＝ bemerken ✘</span> → <span class="v">einfallen ＝ 想起；注意到 ＝ auffallen / bemerken</span></div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">hören · zuhören · gehören · aufhören</span><span class="vs-k">听见 · 认真听 · 属于 · 停止</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">hören</span><span class="m">听见、听（音乐）</span><span class="de">Ich höre Musik.</span><span class="z">我听音乐。</span></div>
+          <div class="vs-c"><span class="w">zuhören ＋ Dat</span><span class="m">认真听某人说</span><span class="de">Hör mir zu!</span><span class="z">听我说！</span></div>
+          <div class="vs-c"><span class="w">gehören ＋ Dat</span><span class="m">属于</span><span class="de">Das Buch gehört mir.</span><span class="z">这本书是我的。</span></div>
+          <div class="vs-c"><span class="w">aufhören</span><span class="m">停止</span><span class="de">Es hört auf zu regnen.</span><span class="z">雨停了。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>七、学 · 住：lernen · studieren ｜ wohnen · leben</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">lernen · studieren</span><span class="vs-k">学语言、学技能、复习 → <b>lernen</b>　读大学专业 → <b>studieren</b></span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">lernen</span><span class="m">学</span><span class="de">Ich lerne Deutsch.</span><span class="z">我学德语。</span></div>
+          <div class="vs-c"><span class="w">studieren</span><span class="m">读（大学专业）</span><span class="de">Er studiert Medizin.</span><span class="z">他读医学。</span></div>
+        </div>
+      </div>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">wohnen · leben</span><span class="vs-k">住在某个<b>地址、房子</b> → wohnen　在某国<b>生活</b>、活着 → leben</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">wohnen</span><span class="m">住</span><span class="de">Ich wohne im 4. Bezirk.</span><span class="z">我住在第四区。</span></div>
+          <div class="vs-c"><span class="w">leben</span><span class="m">生活</span><span class="de">Viele Chinesen leben in Wien.</span><span class="z">很多中国人生活在维也纳。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>八、长得像、意思完全不同</h3>
+      <div class="vs">
+        <div class="vs-h"><span class="vs-t">一字之差</span><span class="vs-k">看清<b>冠词和复数</b>，意思就分开了</span></div>
+        <div class="vs-g c2">
+          <div class="vs-c"><span class="w">die Bank, die Banken</span><span class="m">银行</span><span class="de">Ich bin auf der Bank.</span><span class="z">我在银行（奥地利说法）。</span></div>
+          <div class="vs-c"><span class="w">die Bank, die Bänke</span><span class="m">长椅</span><span class="de">Ich sitze auf einer Bank im Park.</span><span class="z">我坐在公园的长椅上。</span></div>
+          <div class="vs-c"><span class="w">die Aktion, -en</span><span class="m">🇦🇹 特价；行动</span><span class="de">Butter ist heute in Aktion.</span><span class="z">黄油今天特价。</span></div>
+          <div class="vs-c"><span class="w">die Aktie, -n</span><span class="m">股票</span><span class="de">Er kauft Aktien.</span><span class="z">他买股票。</span></div>
+          <div class="vs-c"><span class="w">der Kaffee</span><span class="m">咖啡（喝的）</span><span class="de">Ich trinke einen Kaffee.</span><span class="z">我喝杯咖啡。</span></div>
+          <div class="vs-c"><span class="w">das Café, -s</span><span class="m">咖啡馆</span><span class="de">Wir treffen uns im Café.</span><span class="z">我们在咖啡馆见。</span></div>
+          <div class="vs-c"><span class="w">schenken</span><span class="m">送（礼物）</span><span class="de">Ich schenke dir ein Buch.</span><span class="z">我送你一本书。</span></div>
+          <div class="vs-c"><span class="w">schicken</span><span class="m">寄</span><span class="de">Ich schicke dir ein Paket.</span><span class="z">我给你寄个包裹。</span></div>
+          <div class="vs-c"><span class="w">der Schinken</span><span class="m">火腿</span><span class="de">ein Brot mit Schinken</span><span class="z">一个火腿面包</span></div>
+          <div class="vs-c"><span class="w">die Grüße / die Größe</span><span class="m">问候（ü）/ 尺寸（ö）</span><span class="de">Liebe Grüße · Welche Größe haben Sie?</span><span class="z">祝好 · 您穿几号？</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>九、你画过问号的几组（从「生词问号」页搬来）</h3>
+      <div class="scroll"><table>
+        <thead><tr><th>你画问号的</th><th>区别</th><th>例句</th></tr></thead>
+        <tbody>
+          <tr><td class="de">daheim – dahin ?（9/16）</td><td><span class="de">daheim</span> ＝ 在家（🇦🇹 ＝ zu Hause）<br><span class="de">dahin</span> ＝ 到那儿去（方向）</td><td><span class="de">Bist du heute Abend daheim?</span> 你今晚在家吗？<br><span class="de">Stell die Leiter dahin!</span> 把梯子放到那儿！</td></tr>
+          <tr><td class="de">die Taste – die Tastatur ?（9/14）</td><td><span class="de">die Taste → die Tasten</span> ＝ 一个按键<br><span class="de">die Tastatur → die Tastaturen</span> ＝ 整个键盘</td><td><span class="de">Drück die Taste „Enter“.</span> 按回车键。</td></tr>
+          <tr><td class="de">verbinden = durchstellen ?（10/6）</td><td>打电话时<strong>意思一样</strong>：转接</td><td><span class="de">Ich verbinde Sie. = Ich stelle Sie durch.</span> 我给您转过去。</td></tr>
+          <tr><td class="de">die Durchwahl · die Vorwahl（10/6）</td><td><span class="de">Vorwahl</span> ＝ 区号（01 是维也纳）<br><span class="de">Durchwahl</span> ＝ 分机号</td><td><span class="de">Die Durchwahl ist 2-6-5.</span> 分机号是 265。</td></tr>
+          <tr><td class="de">spazieren gehen ≈ sich bewegen ?（10/14）</td><td><span class="de">spazieren gehen</span> ＝ 散步（一种活动）<br><span class="de">sich bewegen</span> ＝ 运动、活动身体（总称）</td><td><span class="de">Ich gehe spazieren, weil ich mich mehr bewegen will.</span> 我去散步，因为我想多活动。</td></tr>
+          <tr><td class="de">Grüße – Größe（9/16）</td><td><span class="de">die Grüße</span> 问候（ü）· <span class="de">die Größe</span> 尺寸（ö）</td><td><span class="de">Herzliche Grüße</span> 祝好 · <span class="de">Welche Größe haben Sie?</span> 您穿几号？</td></tr>
+          <tr><td class="de">Cousine → Nichte（10/28 复习卷改的）</td><td><span class="de">die Cousine</span> 表 / 堂姐妹（叔伯姑舅姨的女儿）<br><span class="de">die Nichte</span> 侄女、外甥女（兄弟姐妹的女儿）</td><td><span class="de">Mein Bruder hat eine Tochter. Sie ist meine Nichte.</span> 我哥哥有个女儿，她是我侄女。</td></tr>
+          <tr><td class="de">die Umwelt = die Natur ?（10/21）</td><td><span class="de">Umwelt</span> 环境（环保）· <span class="de">Natur</span> 大自然（山、湖、树）</td><td><span class="de">Radfahren ist gut für die Umwelt.</span> 骑车有利于环保。</td></tr>
+          <tr><td class="de">das Gebiet = der Ort ?（10/21）</td><td><span class="de">Gebiet</span> 一片区域 · <span class="de">Ort</span> 一个地点、小地方</td><td><span class="de">die Gebietskrankenkasse</span> 按地区划分的医保公司</td></tr>
+          <tr><td class="de">ausborgen – leihen 区别 ?（11/2）</td><td>意思一样（借）；<span class="de">ausborgen</span> 是 🇦🇹 口语。借进还是借出看第三格：<span class="de">dir</span> 借给你 · <span class="de">mir</span> 借来</td><td><span class="de">Ich leihe dir mein Rad.</span> 我把自行车借给你。<br>（Scharade、Ernte、probiert 见 <a class="go" href="#l8-konjunktiv">「L8 周末 · 愿望 · 提建议」</a>「你画问号的地方」）</td></tr>
+          <tr><td class="de">wie longe（9/14）</td><td>英语 long 的干扰：德语是 <span class="de">lange</span></td><td><span class="de">Wie lange fährst du zum Kurs?</span> 你去上课路上要多久？</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h3>小测：每空填一个词</h3>
+      <div class="quiz">
+        <div>Ich <span class="blank"></span> nicht, wann der Kurs beginnt.（我不知道课什么时候开始。）</div>
+        <div><span class="blank"></span> du meinen Bruder?（你认识我哥哥吗？）</div>
+        <div>Wie viel <span class="blank"></span> das Ticket?（票多少钱？）</div>
+        <div>Die Fahrt <span class="blank"></span> drei Stunden.（路上要三个小时。）</div>
+        <div>Ich <span class="blank"></span> jeden Monat 200 Euro für Essen <span class="blank"></span> .（我每个月吃饭花 200 欧。）</div>
+        <div>Wir <span class="blank"></span> morgen das Schloss Schönbrunn.（我们明天参观美泉宫。）</div>
+        <div>Kannst du <span class="blank"></span> dein Auto leihen?（你能把车借给我吗？）</div>
+        <div>Mir <span class="blank"></span> gerade <span class="blank"></span> : Ich habe einen Termin!（我突然想起来：我有个预约！）</div>
+        <div>Wem <span class="blank"></span> diese Tasche?（这个包是谁的？）</div>
+        <div>Ich <span class="blank"></span> ein Jahr in Graz <span class="blank"></span> .（我在格拉茨上了一年大学。）</div>
+      </div>
+      <details class="answers"><summary>看答案</summary><p>1 <span class="de">weiß</span> · 2 <span class="de">Kennst</span> · 3 <span class="de">kostet</span> · 4 <span class="de">dauert</span> · 5 <span class="de">gebe … aus</span> · 6 <span class="de">besichtigen</span> · 7 <span class="de">mir</span> · 8 <span class="de">fällt … ein</span> · 9 <span class="de">gehört</span> · 10 <span class="de">habe … studiert</span></p></details>
+    </section>
+  </article>
 
 
   <!-- ==================== 课堂笔记 ==================== -->
@@ -7204,22 +8252,7 @@
 
     <section>
       <h3>一、长得像、意思不同的几组</h3>
-      <div class="scroll"><table>
-        <thead><tr><th>你画问号的</th><th>区别</th><th>例句</th></tr></thead>
-        <tbody>
-          <tr><td class="de">daheim – dahin ?（9/16）</td><td><span class="de">daheim</span> ＝ 在家（🇦🇹 ＝ zu Hause）<br><span class="de">dahin</span> ＝ 到那儿去（方向）</td><td><span class="de">Bist du heute Abend daheim?</span> 你今晚在家吗？<br><span class="de">Stell die Leiter dahin!</span> 把梯子放到那儿！</td></tr>
-          <tr><td class="de">die Taste – die Tastatur ?（9/14）</td><td><span class="de">die Taste → die Tasten</span> ＝ 一个按键<br><span class="de">die Tastatur → die Tastaturen</span> ＝ 整个键盘</td><td><span class="de">Drück die Taste „Enter“.</span> 按回车键。</td></tr>
-          <tr><td class="de">verbinden = durchstellen ?（10/6）</td><td>打电话时<strong>意思一样</strong>：转接</td><td><span class="de">Ich verbinde Sie. = Ich stelle Sie durch.</span> 我给您转过去。</td></tr>
-          <tr><td class="de">die Durchwahl · die Vorwahl（10/6）</td><td><span class="de">Vorwahl</span> ＝ 区号（01 是维也纳）<br><span class="de">Durchwahl</span> ＝ 分机号</td><td><span class="de">Die Durchwahl ist 2-6-5.</span> 分机号是 265。</td></tr>
-          <tr><td class="de">spazieren gehen ≈ sich bewegen ?（10/14）</td><td><span class="de">spazieren gehen</span> ＝ 散步（一种活动）<br><span class="de">sich bewegen</span> ＝ 运动、活动身体（总称）</td><td><span class="de">Ich gehe spazieren, weil ich mich mehr bewegen will.</span> 我去散步，因为我想多活动。</td></tr>
-          <tr><td class="de">Grüße – Größe（9/16）</td><td><span class="de">die Grüße</span> 问候（ü）· <span class="de">die Größe</span> 尺寸（ö）</td><td><span class="de">Herzliche Grüße</span> 祝好 · <span class="de">Welche Größe haben Sie?</span> 您穿几号？</td></tr>
-          <tr><td class="de">Cousine → Nichte（10/28 复习卷改的）</td><td><span class="de">die Cousine</span> 表 / 堂姐妹（叔伯姑舅姨的女儿）<br><span class="de">die Nichte</span> 侄女、外甥女（兄弟姐妹的女儿）</td><td><span class="de">Mein Bruder hat eine Tochter. Sie ist meine Nichte.</span> 我哥哥有个女儿，她是我侄女。</td></tr>
-          <tr><td class="de">die Umwelt = die Natur ?（10/21）</td><td><span class="de">Umwelt</span> 环境（环保）· <span class="de">Natur</span> 大自然（山、湖、树）</td><td><span class="de">Radfahren ist gut für die Umwelt.</span> 骑车有利于环保。</td></tr>
-          <tr><td class="de">das Gebiet = der Ort ?（10/21）</td><td><span class="de">Gebiet</span> 一片区域 · <span class="de">Ort</span> 一个地点、小地方</td><td><span class="de">die Gebietskrankenkasse</span> 按地区划分的医保公司</td></tr>
-          <tr><td class="de">ausborgen – leihen 区别 ?（11/2）</td><td>意思一样（借）；<span class="de">ausborgen</span> 是 🇦🇹 口语。借进还是借出看第三格：<span class="de">dir</span> 借给你 · <span class="de">mir</span> 借来</td><td><span class="de">Ich leihe dir mein Rad.</span> 我把自行车借给你。<br>（Scharade、Ernte、probiert 见 <a class="go" href="#l8-konjunktiv">「L8 周末 · 愿望 · 提建议」</a>「你画问号的地方」）</td></tr>
-          <tr><td class="de">wie longe（9/14）</td><td>英语 long 的干扰：德语是 <span class="de">lange</span></td><td><span class="de">Wie lange fährst du zum Kurs?</span> 你去上课路上要多久？</td></tr>
-        </tbody>
-      </table></div>
+      <div class="note"><b>搬家了</b>　这张表（daheim / dahin、Taste / Tastatur、Grüße / Größe、ausborgen / leihen …）已经和其他易混词放在一起：<a class="go" href="#y-wort">「易混 ⑤ 近义词 · 形近词」第九节</a>。</div>
     </section>
 
     <section>
@@ -7360,6 +8393,46 @@ topics.forEach((t, i) => {
   t.appendChild(f);
 });
 
+// v44：小节折叠。标题 ＋ 一行口诀（取本节第一个 .merk，或 data-k），点开看细节
+const OPEN_RE = /一图看懂|怎么用|背这/;
+topics.forEach(t => {
+  if(t.dataset.acc === 'off') return;
+  let n = 0;
+  t.querySelectorAll(':scope > section').forEach(sec => {
+    const h = sec.querySelector(':scope > h3');
+    if(!h || sec.classList.contains('top')) return;
+    const d = document.createElement('details'); d.className = 'acc';
+    const sum = document.createElement('summary');
+    sum.appendChild(h);
+    let k = sec.dataset.k || '';
+    if(!k){
+      const m = sec.querySelector('.merk');
+      if(m){ const c = m.cloneNode(true); c.querySelectorAll('small').forEach(x => x.remove()); k = c.textContent.replace(/\s+/g,' ').trim(); }
+    }
+    if(k){ const p = document.createElement('span'); p.className = 'acc-k'; p.textContent = k; sum.appendChild(p); }
+    const body = document.createElement('div'); body.className = 'acc-b';
+    while(sec.firstChild) body.appendChild(sec.firstChild);
+    d.appendChild(sum); d.appendChild(body); sec.appendChild(d);
+    if(sec.classList.contains('open') || OPEN_RE.test(h.textContent)) d.open = true;
+    n++;
+  });
+  if(n > 1){
+    const bar = document.createElement('div'); bar.className = 'tools';
+    bar.innerHTML = '<span>点标题展开细节</span><button type="button" data-all="1">全部展开</button><button type="button" data-all="0">全部收起</button>';
+    bar.addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if(!b) return;
+      t.querySelectorAll('details.acc').forEach(d => d.open = b.dataset.all === '1');
+    });
+    const hd = t.querySelector(':scope > header');
+    if(hd) hd.after(bar); else t.prepend(bar);
+  }
+});
+// 页头那行「合并自……」很长：默认一行，点一下看全文
+document.querySelectorAll('.topic > header .src').forEach(s => {
+  s.title = '点一下看全文';
+  s.addEventListener('click', () => s.classList.toggle('full'));
+});
+
 let cur = null;
 try{ cur = localStorage.getItem('rita-handbuch'); }catch(e){}
 const fromHash = location.hash.slice(1);
@@ -7367,39 +8440,53 @@ if(topics.some(t => t.dataset.id === fromHash)) cur = fromHash;
 if(!topics.some(t => t.dataset.id === cur)) cur = topics[0].dataset.id;
 
 const GROUPS = [
-  ['start',  '★ 先看这里'],
-  ['regeln', '规则总结（先背这部分）'],
-  ['kurs',   '课堂笔记（按课）'],
-  ['themen', '奥地利德语 · 生词'],
-  ['fehler', '我的错题'],
+  ['start',  '★ 先看'],
+  ['regeln', '规则 8 章'],
+  ['yihun',  '易混淆'],
+  ['kurs',   '课堂笔记'],
+  ['themen', '奥地利 · 生词'],
+  ['fehler', '错题'],
 ];
-const btns = [];
+const btns = [], tabs = [], boxes = {};
+const tabrow = document.createElement('div'); tabrow.className = 'navtabs'; tabrow.setAttribute('role', 'tablist');
+chips.appendChild(tabrow);
 GROUPS.forEach(([g, label]) => {
   const ts = topics.filter(t => (t.dataset.group || 'kurs') === g);
   if(!ts.length) return;
-  const box = document.createElement('div'); box.className = 'navgroup';
-  const l = document.createElement('span'); l.className = 'grouplbl'; l.textContent = label;
+  const tb = document.createElement('button');
+  tb.type = 'button'; tb.textContent = label; tb.dataset.g = g; tb.className = 'g-' + g;
+  tb.setAttribute('role', 'tab'); tabrow.appendChild(tb); tabs.push(tb);
+  const box = document.createElement('div'); box.className = 'navgroup'; box.hidden = true;
   const row = document.createElement('div'); row.className = 'chips g-' + g;
   ts.forEach(t => {
     const b = document.createElement('button');
+    b.type = 'button';
     b.textContent = t.dataset.title;
     b.dataset.id = t.dataset.id;
     b.setAttribute('aria-current', String(t.dataset.id === cur));
     row.appendChild(b); btns.push(b);
   });
-  box.appendChild(l); box.appendChild(row); chips.appendChild(box);
+  box.appendChild(row); chips.appendChild(box); boxes[g] = box;
 });
+function showGroup(g){
+  tabs.forEach(tb => tb.setAttribute('aria-selected', String(tb.dataset.g === g)));
+  Object.entries(boxes).forEach(([k, box]) => box.hidden = k !== g);
+}
 
 function show(id){
   cur = id;
-  topics.forEach(t => t.classList.toggle('active', t.dataset.id === id));
+  let grp = 'kurs';
+  topics.forEach(t => { const on = t.dataset.id === id; t.classList.toggle('active', on); if(on) grp = t.dataset.group || 'kurs'; });
   btns.forEach(b => b.setAttribute('aria-current', String(b.dataset.id === id)));
+  showGroup(grp);
   if(location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
   try{ localStorage.setItem('rita-handbuch', id); }catch(e){}
   window.scrollTo({top:0, behavior:'instant'});
 }
 chips.addEventListener('click', ev => {
-  const b = ev.target.closest('button'); if(b) show(b.dataset.id);
+  const b = ev.target.closest('button'); if(!b) return;
+  if(b.dataset.g) showGroup(b.dataset.g);
+  else if(b.dataset.id) show(b.dataset.id);
 });
 document.getElementById('print').onclick = () => window.print();
 // 页内跳转：<a class="go" href="#r-kasus">
@@ -7409,8 +8496,13 @@ document.addEventListener('click', ev => {
   if(topics.some(t => t.dataset.id === id)){ ev.preventDefault(); show(id); }
 });
 window.addEventListener('hashchange', () => { const id = location.hash.slice(1); if(topics.some(t => t.dataset.id === id) && id !== cur) show(id); });
-// 打印前展开所有答案
-window.addEventListener('beforeprint', () => document.querySelectorAll('details').forEach(d => d.open = true));
+// 打印：先全部展开（含答案），打完恢复原样
+let saved = [];
+window.addEventListener('beforeprint', () => {
+  saved = [...document.querySelectorAll('details')].map(d => [d, d.open]);
+  saved.forEach(([d]) => d.open = true);
+});
+window.addEventListener('afterprint', () => { saved.forEach(([d, o]) => d.open = o); saved = []; });
 show(cur);
 </script>
 
